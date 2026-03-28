@@ -59,7 +59,8 @@ export class Game {
   private isCGActive = false; // ★ 标记CG是否正在显示，CG模式下不显示角色立绘
   
   // ★ 记录最近的剧情对话历史（用于自由对话上下文）
-  private recentSceneDialogues: Array<{speaker: string, text: string}> = [];
+  // 附带 npcId 标记每条对话涉及的 NPC，用于后续筛选
+  private recentSceneDialogues: Array<{speaker: string, text: string, npcId?: string}> = [];
   
   // ★ 完整的历史记录（用于历史回顾功能）
   private fullDialogueHistory: Array<{
@@ -211,6 +212,20 @@ export class Game {
         if (type) this.switchAlbumType(type);
       });
     });
+
+    // GM 控制台
+    document.getElementById('btn-gm')?.addEventListener('click', () => {
+      const panel = document.getElementById('gm-panel');
+      if (panel) {
+        const isHidden = panel.classList.contains('hidden');
+        panel.classList.toggle('hidden');
+        if (isHidden) this.syncGMPanel();
+      }
+    });
+    document.getElementById('close-gm')?.addEventListener('click', () => {
+      document.getElementById('gm-panel')?.classList.add('hidden');
+    });
+    this.initGMPanel();
 
     // AI建议按钮
     document.getElementById('btn-ai-suggest')?.addEventListener('click', () => this.showAISuggestions());
@@ -816,8 +831,8 @@ export class Game {
             }
           }
           await this.showNarration(step.text || '');
-          // ★ 记录旁白到剧情历史（用于自由对话上下文）
-          this.recentSceneDialogues.push({ speaker: t('ui.narrationSpeaker'), text: step.text || '' });
+          // ★ 记录旁白到剧情历史（用于自由对话上下文），标记关联的 NPC
+          this.recentSceneDialogues.push({ speaker: t('ui.narrationSpeaker'), text: step.text || '', npcId: step.npcId || undefined });
           if (this.recentSceneDialogues.length > 20) this.recentSceneDialogues.shift();
           // ★ 记录到完整历史
           this.addToHistory('narration', step.text || '');
@@ -843,8 +858,8 @@ export class Game {
           this.preloadNextDialogueTTS(scene, i + 1);
           // ★ 使用预加载的 TTS 音频（如果已缓存则零延迟）
           await this.showDialogueWithPreload(step.speaker || '', step.text || '', step.npcId, step.expression);
-          // ★ 记录对话到历史（用于自由对话上下文）
-          this.recentSceneDialogues.push({ speaker: step.speaker || '???', text: step.text || '' });
+          // ★ 记录对话到历史（用于自由对话上下文），标记 NPC ID
+          this.recentSceneDialogues.push({ speaker: step.speaker || '???', text: step.text || '', npcId: step.npcId || undefined });
           if (this.recentSceneDialogues.length > 20) this.recentSceneDialogues.shift();
           // ★ 记录到完整历史
           this.addToHistory('dialogue', step.text || '', step.speaker);
@@ -863,8 +878,8 @@ export class Game {
           break;
         case 'innerMonologue':
           await this.showInnerMonologue(step.text || '');
-          // ★ 记录内心独白到历史
-          this.recentSceneDialogues.push({ speaker: t('ui.innerSpeaker'), text: step.text || '' });
+          // ★ 记录内心独白到历史（标记关联的 NPC）
+          this.recentSceneDialogues.push({ speaker: t('ui.innerSpeaker'), text: step.text || '', npcId: step.npcId || undefined });
           if (this.recentSceneDialogues.length > 20) this.recentSceneDialogues.shift();
           // ★ 记录到完整历史
           this.addToHistory('innerMonologue', step.text || '');
@@ -1061,24 +1076,32 @@ export class Game {
     this.currentFreeDialogueContext = config;
 
     // ★ 【修复】先将前面的剧情对话同步到 NPC 记忆系统
+    // 【重要】只同步与当前 NPC 相关的对话，不把其他 NPC 的对话混入
     const dayNum = this.time.getCurrentDay();
     if (this.recentSceneDialogues.length > 0) {
+      let syncCount = 0;
       for (const d of this.recentSceneDialogues) {
-        // 判断说话者身份
-        const isNpc = d.speaker === npcName;
         const isNarration = d.speaker === t('ui.narrationSpeaker') || d.speaker === t('ui.innerSpeaker');
-        if (!isNarration) {
-          this.npcMemory.addDialogue(
-            npcId,
-            isNpc ? 'npc' : 'player',
-            d.speaker,
-            d.text,
-            dayNum,
-            this.currentLocationId
-          );
-        }
+        if (isNarration) continue;
+
+        // ★ 筛选：只同步当前 NPC 自己的台词、玩家的台词、以及没有标记 npcId 或标记为当前 NPC 的对话
+        const isCurrentNpc = d.speaker === npcName;
+        const isOtherNpcDialogue = d.npcId && d.npcId !== npcId;
+        if (isOtherNpcDialogue && !isCurrentNpc) continue;
+
+        this.npcMemory.addDialogue(
+          npcId,
+          isCurrentNpc ? 'npc' : 'player',
+          d.speaker,
+          d.text,
+          dayNum,
+          this.currentLocationId
+        );
+        syncCount++;
       }
-      console.log(`[Memory] 已将 ${this.recentSceneDialogues.length} 条剧情对话同步到 ${npcId} 的记忆`);
+      if (syncCount > 0) {
+        console.log(`[Memory] 已将 ${syncCount} 条相关剧情对话同步到 ${npcId} 的记忆（过滤了其他NPC的对话）`);
+      }
     }
 
     // ★ 角色先发起话题 - 生成开场白（传入剧情历史）
@@ -1417,7 +1440,7 @@ level 含义：
     npcId: string, 
     npc: any, 
     config: FreeDialogueConfig,
-    recentDialogues: Array<{speaker: string, text: string}> = []
+    recentDialogues: Array<{speaker: string, text: string, npcId?: string}> = []
   ): Promise<string> {
     const npcName = tData(npc.profile.name);
     const affinity = this.stats.getAffinity(npcId);
@@ -1431,21 +1454,33 @@ level 含义：
     );
     
     // ★ 构建前面剧情对话的摘要
+    // 【重要】只保留与当前 NPC 相关的对话，过滤掉其他 NPC 的无关内容
+    const narrationSpeaker = t('ui.narrationSpeaker');
+    const innerSpeaker = t('ui.innerSpeaker');
+    const filteredDialogues = recentDialogues.slice(-10).filter(d => {
+      if (d.speaker === innerSpeaker) return false;
+      if (d.speaker === narrationSpeaker) {
+        return !d.npcId || d.npcId === npcId;
+      }
+      if (d.npcId && d.npcId !== npcId && d.speaker !== t('ui.you') && d.speaker !== '【玩家选择】' && d.speaker !== '[Player Choice]') {
+        return false;
+      }
+      return true;
+    });
+
     let dialogueHistory = '';
-    if (recentDialogues.length > 0) {
+    if (filteredDialogues.length > 0) {
       dialogueHistory = isEnglish()
         ? '\n## [Recent dialogue] (Important! Opening must follow these)\n'
         : '\n## 【刚才发生的对话】（重要！开场白必须承接这些内容）\n';
-      // 取最近10条
-      const recent = recentDialogues.slice(-10);
-      for (const d of recent) {
+      for (const d of filteredDialogues) {
         dialogueHistory += isEnglish() ? `${d.speaker}: ${d.text}\n` : `${d.speaker}：${d.text}\n`;
       }
     }
     
     // ★ 分析最近对话中的情感线索
     let emotionalContext = '';
-    const playerChoices = recentDialogues.filter(d => d.speaker === '【玩家选择】');
+    const playerChoices = filteredDialogues.filter(d => d.speaker === '【玩家选择】');
     if (playerChoices.length > 0) {
       const lastChoice = playerChoices[playerChoices.length - 1].text;
       // 分析选择的情感倾向
@@ -1951,9 +1986,11 @@ ${identity.knowsTruth
           // ★ 记录到完整历史
           this.addToHistory('choice', isEnglish() ? `Chose: ${chosen.text}` : `选择了：${chosen.text}`);
           // ★ 【重要】记录玩家选择到最近对话历史，让自由对话能感知玩家的选择
+          // 标记关联的 NPC，供后续筛选
           this.recentSceneDialogues.push({ 
             speaker: isEnglish() ? '[Player Choice]' : '【玩家选择】', 
-            text: chosen.text 
+            text: chosen.text,
+            npcId: this.currentNpcId || undefined
           });
           if (this.recentSceneDialogues.length > 20) this.recentSceneDialogues.shift();
           this.updateStatsUI();
@@ -2040,6 +2077,9 @@ ${identity.knowsTruth
   }
 
   private async executeAction(action: Action, day: number): Promise<void> {
+    // ★ 玩家选择了新行动 → 清空旧场景对话，防止无关上下文污染新场景的 NPC
+    this.recentSceneDialogues = [];
+
     // ★ 约会类行动：需要选NPC
     if ((action as any).isDateAction) {
       const minAff = (action as any).dateMinAffinity || 20;
@@ -2264,11 +2304,28 @@ ${identity.knowsTruth
 
     // ★ 构建前面剧情对话的摘要（避免自由对话和剧情冲突）
     // 把旁白/内心独白中的场景事实单独抽出来，强制 LLM 遵守
+    // 【重要】只保留与当前 NPC 相关的对话，过滤掉其他 NPC 的无关内容
     let sceneDialogueHint = '';
     if (this.recentSceneDialogues.length > 0) {
-      const recent = this.recentSceneDialogues.slice(-10);
       const narrationSpeaker = t('ui.narrationSpeaker');
       const innerSpeaker = t('ui.innerSpeaker');
+      const npcName = tData(this.npcManager.getConfig(npcId)?.profile?.name || '');
+
+      // ★ 只保留与当前 NPC 相关的对话：
+      // - 旁白：没有标记 npcId 的（通用场景描述），或标记为当前 NPC 的
+      // - NPC 台词：只保留当前 NPC 的
+      // - 玩家选择/台词：保留
+      // - 其他 NPC 的台词：过滤掉
+      const relevant = this.recentSceneDialogues.slice(-10).filter(d => {
+        if (d.speaker === innerSpeaker) return false;
+        if (d.speaker === narrationSpeaker) {
+          return !d.npcId || d.npcId === npcId;
+        }
+        if (d.npcId && d.npcId !== npcId && d.speaker !== t('ui.you') && d.speaker !== '【玩家选择】' && d.speaker !== '[Player Choice]') {
+          return false;
+        }
+        return true;
+      });
 
       const sceneFacts: string[] = [];
       const dialogueLines: string[] = [];
@@ -2277,7 +2334,6 @@ ${identity.knowsTruth
       const identityForFacts = this.getIdentityAwareness(npcId);
       const playerCallName = identityForFacts.callName;
 
-      // 将旁白从玩家视角转为 NPC 视角：把"你"替换为玩家称呼
       const convertPerspective = (text: string) => {
         if (isEnglish()) {
           return text.replace(/\byou\b/gi, playerCallName).replace(/\byour\b/gi, `${playerCallName}'s`);
@@ -2287,11 +2343,9 @@ ${identity.knowsTruth
           .replace(/你/g, playerCallName);
       };
 
-      for (const d of recent) {
+      for (const d of relevant) {
         if (d.speaker === narrationSpeaker) {
           sceneFacts.push(convertPerspective(d.text));
-        } else if (d.speaker === innerSpeaker) {
-          // 内心独白不暴露给 NPC（NPC 不知道玩家在想什么）
         } else {
           dialogueLines.push(isEnglish() ? `${d.speaker}: ${d.text}` : `${d.speaker}：${d.text}`);
         }
@@ -2794,6 +2848,155 @@ ${identity.knowsTruth
     await this.showNarration(t('route.routeLockedMsg', { name: selectedName }));
   }
 
+  // ===================== GM 控制台 =====================
+
+  private gmLog(msg: string): void {
+    const log = document.getElementById('gm-log');
+    if (!log) return;
+    log.classList.add('active');
+    log.textContent = `[GM] ${msg}\n` + (log.textContent || '');
+  }
+
+  private syncGMPanel(): void {
+    const s = this.stats.getStats();
+    const setVal = (id: string, v: number) => {
+      const slider = document.getElementById(id) as HTMLInputElement;
+      const label = document.getElementById(id + '-val');
+      if (slider) slider.value = String(v);
+      if (label) label.textContent = String(v);
+    };
+    setVal('gm-academics', s.academics);
+    setVal('gm-exposure', s.exposureRisk);
+    setVal('gm-selfid', s.selfIdentity);
+    setVal('gm-aff-nianan', s.affinityNianan);
+    setVal('gm-aff-shiyu', s.affinityShiyu);
+    setVal('gm-aff-zhaolu', s.affinityZhaolu);
+
+    const dayInput = document.getElementById('gm-jump-day') as HTMLInputElement;
+    if (dayInput) dayInput.value = String(this.time.getCurrentDay());
+
+    // flags
+    const currentFlags = this.stats.getFlags();
+    document.querySelectorAll('#gm-flags input[type="checkbox"]').forEach(cb => {
+      const flag = (cb as HTMLInputElement).dataset.flag;
+      if (flag) (cb as HTMLInputElement).checked = currentFlags.includes(flag);
+    });
+
+    // route
+    const routeSelect = document.getElementById('gm-route') as HTMLSelectElement;
+    if (routeSelect) routeSelect.value = this.stats.getLockedRoute() || '';
+  }
+
+  private initGMPanel(): void {
+    // Slider real-time display
+    const sliders = ['gm-academics', 'gm-exposure', 'gm-selfid', 'gm-aff-nianan', 'gm-aff-shiyu', 'gm-aff-zhaolu'];
+    for (const id of sliders) {
+      const slider = document.getElementById(id);
+      slider?.addEventListener('input', () => {
+        const label = document.getElementById(id + '-val');
+        if (label) label.textContent = (slider as HTMLInputElement).value;
+      });
+    }
+
+    // Apply stats
+    document.getElementById('gm-apply-stats')?.addEventListener('click', () => {
+      const getV = (id: string) => parseInt((document.getElementById(id) as HTMLInputElement)?.value || '0');
+      const s = this.stats.getStats();
+      const changes: Record<string, number> = {
+        academics: getV('gm-academics') - s.academics,
+        exposureRisk: getV('gm-exposure') - s.exposureRisk,
+        selfIdentity: getV('gm-selfid') - s.selfIdentity,
+        affinityNianan: getV('gm-aff-nianan') - s.affinityNianan,
+        affinityShiyu: getV('gm-aff-shiyu') - s.affinityShiyu,
+        affinityZhaolu: getV('gm-aff-zhaolu') - s.affinityZhaolu,
+      };
+      this.stats.applyChanges(changes as any);
+      this.updateStatsUI();
+      this.gmLog(`数值已更新`);
+    });
+
+    // Jump day
+    document.getElementById('gm-jump')?.addEventListener('click', () => {
+      const day = parseInt((document.getElementById('gm-jump-day') as HTMLInputElement)?.value || '1');
+      if (day >= 1 && day <= 30) {
+        this.time.setDay(day);
+        this.time.setSlot('morning');
+        this.stats.setCurrentDay(day);
+        this.updateTimeUI();
+        this.updateStatsUI();
+        this.gmLog(`已跳转到第 ${day} 天`);
+      }
+    });
+
+    // Apply flags
+    document.getElementById('gm-apply-flags')?.addEventListener('click', () => {
+      let count = 0;
+      document.querySelectorAll('#gm-flags input[type="checkbox"]').forEach(cb => {
+        const el = cb as HTMLInputElement;
+        const flag = el.dataset.flag;
+        if (flag && el.checked && !this.stats.hasFlag(flag)) {
+          this.stats.setFlag(flag);
+          count++;
+        }
+      });
+      const customFlag = (document.getElementById('gm-custom-flag') as HTMLInputElement)?.value.trim();
+      if (customFlag) {
+        this.stats.setFlag(customFlag);
+        count++;
+        (document.getElementById('gm-custom-flag') as HTMLInputElement).value = '';
+      }
+      this.updateStatsUI();
+      this.gmLog(`已设置 ${count} 个 flag`);
+    });
+
+    // Apply route
+    document.getElementById('gm-apply-route')?.addEventListener('click', () => {
+      const route = (document.getElementById('gm-route') as HTMLSelectElement)?.value || null;
+      this.stats.manualLockRoute(route || null);
+      this.updateStatsUI();
+      this.gmLog(`路线已锁定为：${route || '无'}`);
+    });
+
+    // Trigger ending
+    document.getElementById('gm-trigger-ending')?.addEventListener('click', async () => {
+      const endingId = (document.getElementById('gm-ending') as HTMLSelectElement)?.value;
+      if (!endingId) return;
+      document.getElementById('gm-panel')?.classList.add('hidden');
+      this.gmLog(`触发结局：${endingId}`);
+      await this.triggerEnding(endingId);
+    });
+
+    // Trigger final (condition-based) ending
+    document.getElementById('gm-trigger-final')?.addEventListener('click', async () => {
+      document.getElementById('gm-panel')?.classList.add('hidden');
+      const ending = this.story.determineEnding(this.stats);
+      this.gmLog(`条件判定结局：${ending.id}`);
+      await this.triggerEnding(ending.id);
+    });
+
+    // Unlock all CG (by setting all affinities to 100)
+    document.getElementById('gm-unlock-cg')?.addEventListener('click', () => {
+      const npcIds = ['zhou_nianan', 'lin_shiyu', 'shen_zhaolu'];
+      for (const npcId of npcIds) {
+        const memory = this.npcMemory.getMemory(npcId);
+        if (memory?.albumMemories) {
+          memory.albumMemories.forEach(m => {
+            if (m.unlockCondition?.type === 'affinity') {
+              m.unlockCondition.value = 0;
+            }
+          });
+        }
+      }
+      this.gmLog('所有 CG 已解锁（解锁条件已清零）');
+    });
+
+    // Reset NPC memory
+    document.getElementById('gm-reset-memory')?.addEventListener('click', () => {
+      this.npcMemory.deserialize({});
+      this.gmLog('所有 NPC 记忆已重置');
+    });
+  }
+
   private async triggerEnding(endingId: string): Promise<void> {
     const ending = this.story.getEnding(endingId);
     if (!ending) return;
@@ -2808,12 +3011,240 @@ ${identity.knowsTruth
       await this.showEndingCG(ending.cg, tData(ending.title));
     }
 
-    this.showEndingScreen(tData(ending.title), tData(ending.description), ending.cg);
+    // ★ 尝试用 LLM 生成个性化结局叙事
+    let dynamicNarration: string | null = null;
+    if (this.llmClient.isAvailable()) {
+      this.showEndingGenerating(tData(ending.title), ending.cg);
+      dynamicNarration = await this.generateDynamicEndingNarration(ending);
+    }
+
+    const finalDescription = dynamicNarration || tData(ending.description);
+    this.showEndingScreen(tData(ending.title), finalDescription, ending.cg, !!dynamicNarration);
   }
 
   private async triggerFinalEnding(): Promise<void> {
     const ending = this.story.determineEnding(this.stats);
     await this.triggerEnding(ending.id);
+  }
+
+  // ===================== LLM 动态结局生成 =====================
+
+  /**
+   * 收集完整游戏状态快照，供 LLM 生成个性化结局叙事
+   */
+  private buildEndingStateSnapshot(): string {
+    const s = this.stats.getStats();
+    const flags = this.stats.getFlags();
+    const lockedRoute = this.stats.getLockedRoute();
+    const currentDay = this.time.getCurrentDay();
+    const npcIds = ['zhou_nianan', 'lin_shiyu', 'shen_zhaolu'];
+
+    const parts: string[] = [];
+
+    // 基本数值
+    if (isEnglish()) {
+      parts.push(`## Player State (Day ${currentDay})`);
+      parts.push(`- Academics: ${s.academics}/100`);
+      parts.push(`- Exposure Risk: ${s.exposureRisk}/100`);
+      parts.push(`- Self Identity: ${s.selfIdentity}/100`);
+      parts.push(`- Locked Route: ${lockedRoute || 'None (multi-route)'}`);
+    } else {
+      parts.push(`## 玩家状态（第${currentDay}天）`);
+      parts.push(`- 学业值：${s.academics}/100`);
+      parts.push(`- 暴露风险：${s.exposureRisk}/100`);
+      parts.push(`- 自我认同：${s.selfIdentity}/100`);
+      parts.push(`- 锁定路线：${lockedRoute || '无（多线并行）'}`);
+    }
+
+    // 关键 flags
+    const importantFlags = flags.filter(f =>
+      f.startsWith('accepted_') || f.startsWith('confess_') ||
+      f === 'truth_revealed' || f === 'brother_returned' ||
+      f === 'supported_brother' || f === 'truth_path_C'
+    );
+    if (importantFlags.length > 0) {
+      parts.push(isEnglish()
+        ? `- Key story flags: ${importantFlags.join(', ')}`
+        : `- 关键剧情标记：${importantFlags.join('、')}`);
+    }
+
+    // 每个 NPC 的状态摘要
+    for (const npcId of npcIds) {
+      const npc = this.npcManager.getConfig(npcId);
+      if (!npc) continue;
+      const npcName = tData(npc.profile.name);
+      const affinity = this.stats.getAffinity(npcId);
+      const rel = this.stats.getRelationshipLevel(npcId);
+      const identity = this.getIdentityAwareness(npcId);
+
+      parts.push(isEnglish()
+        ? `\n## ${npcName} (Affinity: ${affinity}/100, Stage: ${rel.name})`
+        : `\n## ${npcName}（好感度：${affinity}/100，关系阶段：${rel.name}）`);
+
+      parts.push(isEnglish()
+        ? `- Identity awareness: ${identity.knowsTruth ? 'Knows the truth' : 'Doesn\'t know'}`
+        : `- 身份认知：${identity.knowsTruth ? '已知真相' : '不知道真相'}`);
+
+      // NPC 对玩家的印象变化（游戏中新形成的）
+      const gameRefs = this.npcMemory.getGameReflections(npcId);
+      if (gameRefs.length > 0) {
+        parts.push(isEnglish()
+          ? `- Her feelings toward the player:`
+          : `- 她对玩家的感受变化：`);
+        gameRefs.forEach(r => {
+          parts.push(`  · ${tData(r.summary)}`);
+        });
+      }
+
+      // NPC 的关键事件记忆
+      const memory = this.npcMemory.getMemory(npcId);
+      if (memory && memory.events.length > 0) {
+        const importantEvents = memory.events
+          .filter(e => e.day > 0 && e.importance >= 0.5)
+          .sort((a, b) => b.importance - a.importance)
+          .slice(0, 8);
+        if (importantEvents.length > 0) {
+          parts.push(isEnglish()
+            ? `- Key events between them:`
+            : `- 她和玩家之间的关键事件：`);
+          importantEvents.forEach(e => {
+            parts.push(`  · [${isEnglish() ? 'Day' : '第'}${e.day}${isEnglish() ? '' : '天'}] ${tData(e.summary)}`);
+          });
+        }
+      }
+
+      // 最近的对话片段
+      const recentDialogues = this.npcMemory.getRecentDialogueStrings(npcId, 6);
+      if (recentDialogues.length > 0) {
+        parts.push(isEnglish()
+          ? `- Last conversation snippets:`
+          : `- 最后的对话片段：`);
+        recentDialogues.forEach(d => {
+          parts.push(`  · ${d}`);
+        });
+      }
+    }
+
+    return parts.join('\n');
+  }
+
+  /**
+   * 调用 LLM 生成个性化结局叙事
+   * 返回 null 表示生成失败，应回退到静态描述
+   */
+  private async generateDynamicEndingNarration(ending: any): Promise<string | null> {
+    if (!this.llmClient.isAvailable()) return null;
+
+    const stateSnapshot = this.buildEndingStateSnapshot();
+    const endingType = ending.type as string;
+    const endingTitle = tData(ending.title);
+    const baseDescription = tData(ending.description);
+    const heroineId = ending.heroine;
+    const heroineName = heroineId ? tData(this.npcManager.getConfig(heroineId)?.profile?.name || '') : '';
+
+    let toneGuide: string;
+    if (isEnglish()) {
+      switch (endingType) {
+        case 'true_end': toneGuide = 'Warm, moved, with relief and sweetness — like the last episode of a romance anime. The protagonist found himself and found love.'; break;
+        case 'secret_end': toneGuide = 'Surprising yet fitting, with a sense of fate. A hidden reward for the player\'s exceptional choices.'; break;
+        case 'good_end': toneGuide = 'Bittersweet with hope. They didn\'t fully reach each other, but there\'s a promise for the future.'; break;
+        case 'normal_end': toneGuide = 'Calm with quiet growth. Not dramatic, but the protagonist changed.'; break;
+        case 'bad_end': toneGuide = 'Heavy and reflective, but not hopeless. A consequence of choices that feels earned.'; break;
+        default: toneGuide = 'Emotional and reflective.';
+      }
+    } else {
+      switch (endingType) {
+        case 'true_end': toneGuide = '温暖、感动、释然中带着甜蜜——像日系恋爱动画的最后一集。主角找到了自己，也找到了爱情。'; break;
+        case 'secret_end': toneGuide = '意料之外、情理之中，有命运感。是对玩家出色选择的隐藏奖励。'; break;
+        case 'good_end': toneGuide = '微微遗憾但有希望，像雨后的天空。他们没有完全走到一起，但留下了约定。'; break;
+        case 'normal_end': toneGuide = '平淡中带着安静的成长。没有戏剧性，但主角变了。'; break;
+        case 'bad_end': toneGuide = '沉重而有反思，但不绝望。是选择带来的后果，让人唏嘘。'; break;
+        default: toneGuide = '富有情感和反思。';
+      }
+    }
+
+    const prompt = isEnglish()
+      ? `You are a skilled visual novel writer. Write a personalized ending narration for the game "Substitute Lover".
+
+## Background
+The player is Zhou Chengyi, who impersonated his twin brother Zhou Chengyuan at S City No. 1 High School for 30 days. The truth has now come out.
+
+## Ending Framework
+- Ending type: ${endingType}
+- Ending title: ${endingTitle}
+- Direction hint: ${baseDescription}
+${heroineName ? `- Main heroine: ${heroineName}` : '- No specific heroine (multi-route or solo ending)'}
+
+## Emotional Tone
+${toneGuide}
+
+## Complete Game State
+${stateSnapshot}
+
+## Writing Requirements
+1. Write in SECOND PERSON ("you") perspective — the player is the protagonist
+2. Write 500-800 words, divided into 4-6 paragraphs separated by blank lines
+3. MUST reference specific events, conversations, and moments from the game state above — this is what makes it personal
+4. Follow the ending direction hint but expand it into a full narrative with emotional depth
+5. The last paragraph should be a poetic, memorable closing line
+6. Do NOT fabricate events that didn't happen — only reference what's in the game state
+7. Match the emotional tone described above
+8. Write naturally like a novel, not like a game summary
+9. **You MUST write in English**
+
+Write the ending narration directly, no titles or labels:`
+      : `你是一位优秀的视觉小说作家。请为游戏《替身恋人》写一段个性化的结局叙事。
+
+## 背景
+玩家是周承逸，在 S 市第一高中冒充双胞胎哥哥周承远度过了 30 天。现在真相已经揭开。
+
+## 结局框架
+- 结局类型：${endingType}
+- 结局标题：${endingTitle}
+- 方向提示：${baseDescription}
+${heroineName ? `- 主要女主角：${heroineName}` : '- 无特定女主角（多线并行或个人结局）'}
+
+## 情感基调
+${toneGuide}
+
+## 完整的游戏状态
+${stateSnapshot}
+
+## 写作要求
+1. 使用第二人称（"你"）视角——玩家就是主角
+2. 写 500-800 字，分成 4-6 个自然段，段落之间用空行分隔
+3. 必须引用上面游戏状态中的具体事件、对话和细节——这是个性化的关键
+4. 沿着结局方向提示展开，但要写成有情感深度的完整叙事
+5. 最后一段要写一句有余韵的、能让人记住的收束语
+6. 不要捏造游戏中没发生过的事件——只引用游戏状态中存在的内容
+7. 匹配上面描述的情感基调
+8. 像小说一样自然地写，不要像游戏总结报告
+
+直接输出结局叙事，不要加标题或标签：`;
+
+    try {
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 20000);
+
+      const response = await Promise.race([
+        this.llmClient.callLLMDirect(prompt),
+        new Promise<string>((_, reject) =>
+          setTimeout(() => reject(new Error('timeout')), 20000)
+        )
+      ]);
+
+      clearTimeout(timeoutId);
+
+      if (response && typeof response === 'string' && response.trim().length > 100) {
+        console.log(`[Ending] LLM 生成了 ${response.trim().length} 字的动态结局叙事`);
+        return response.trim();
+      }
+      console.warn('[Ending] LLM 返回内容过短，回退到静态描述');
+      return null;
+    } catch (e) {
+      console.warn('[Ending] LLM 结局生成失败，回退到静态描述:', e);
+      return null;
+    }
   }
 
   // ===================== UI 更新 =====================
@@ -3997,12 +4428,24 @@ ${truthRevealed ? '- 现在真相传遍了全校（不是你泄露的），你�
     const identity = this.getIdentityAwareness(npcId);
 
     // ★ 获取刚才发生的剧情对话（如果有），让偶遇承接剧情
+    // 【重要】只保留与当前 NPC 相关的对话，过滤掉其他 NPC 的无关内容
     let sceneContextHint = '';
     if (this.recentSceneDialogues.length > 0) {
-      const recent = this.recentSceneDialogues.slice(-8);
       const narrationSpeaker = t('ui.narrationSpeaker');
       const innerSpeaker = t('ui.innerSpeaker');
       const playerCallName = identity.callName;
+
+      // ★ 筛选：只保留与当前 NPC 相关的对话
+      const relevant = this.recentSceneDialogues.slice(-8).filter(d => {
+        if (d.speaker === innerSpeaker) return false;
+        if (d.speaker === narrationSpeaker) {
+          return !d.npcId || d.npcId === npcId;
+        }
+        if (d.npcId && d.npcId !== npcId && d.speaker !== t('ui.you') && d.speaker !== '【玩家选择】' && d.speaker !== '[Player Choice]') {
+          return false;
+        }
+        return true;
+      });
 
       const convertPerspective = (text: string) => {
         if (isEnglish()) {
@@ -4011,8 +4454,8 @@ ${truthRevealed ? '- 现在真相传遍了全校（不是你泄露的），你�
         return text.replace(/你的/g, `${playerCallName}的`).replace(/你/g, playerCallName);
       };
 
-      const facts = recent.filter(d => d.speaker === narrationSpeaker).map(d => convertPerspective(d.text));
-      const lines = recent.filter(d => d.speaker !== narrationSpeaker && d.speaker !== innerSpeaker)
+      const facts = relevant.filter(d => d.speaker === narrationSpeaker).map(d => convertPerspective(d.text));
+      const lines = relevant.filter(d => d.speaker !== narrationSpeaker)
         .map(d => isEnglish() ? `${d.speaker}: ${d.text}` : `${d.speaker}：${d.text}`);
 
       if (facts.length > 0) {
@@ -4157,14 +4600,45 @@ ${npcName}：`;
     });
   }
 
-  private showEndingScreen(title: string, description: string, cg?: string): void {
-    const s = this.stats.getStats();
+  /**
+   * 显示"正在生成结局"的过渡画面
+   */
+  private showEndingGenerating(title: string, cg?: string): void {
     const cgHtml = cg ? `<div class="ending-cg-thumb"><img src="assets/cg/${cg}" alt="${title}" /></div>` : '';
     this.endingScreen.innerHTML = `
       <div class="ending-content">
         ${cgHtml}
         <div class="ending-title">${title}</div>
-        <div class="ending-desc">${description}</div>
+        <div class="ending-desc ending-generating">
+          <span class="ending-generating-text">${isEnglish() ? '✨ Generating your unique ending...' : '✨ 正在为你生成专属结局...'}</span>
+          <span class="ending-generating-dots"></span>
+        </div>
+      </div>
+    `;
+    this.endingScreen.classList.remove('hidden');
+    this.hideGameUI();
+  }
+
+  private showEndingScreen(title: string, description: string, cg?: string, isAIGenerated: boolean = false): void {
+    const s = this.stats.getStats();
+    const cgHtml = cg ? `<div class="ending-cg-thumb"><img src="assets/cg/${cg}" alt="${title}" /></div>` : '';
+
+    // 将多段文字分段渲染（LLM 生成的文字用空行分段）
+    const paragraphs = description.split(/\n\s*\n/).filter(p => p.trim());
+    const descHtml = paragraphs.length > 1
+      ? paragraphs.map((p, i) => `<p class="ending-paragraph" style="animation-delay:${i * 0.3}s">${p.trim()}</p>`).join('')
+      : `<p class="ending-paragraph">${description}</p>`;
+
+    const aiLabel = isAIGenerated
+      ? `<div class="ending-ai-label">${isEnglish() ? '✨ AI-generated ending unique to your playthrough' : '✨ AI 根据你的游玩经历生成的专属结局'}</div>`
+      : '';
+
+    this.endingScreen.innerHTML = `
+      <div class="ending-content">
+        ${cgHtml}
+        <div class="ending-title">${title}</div>
+        <div class="ending-desc ending-narrative">${descHtml}</div>
+        ${aiLabel}
         <div class="ending-stats">
           <div class="ending-stat">${t('ending.statsAcademics', { v: String(s.academics) })}</div>
           <div class="ending-stat">${t('ending.statsExposure', { v: String(s.exposureRisk) })}</div>

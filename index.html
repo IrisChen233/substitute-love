@@ -60,6 +60,133 @@
       <button id="btn-route" title="路线锁定" data-i18n-title="menu.route">🔒</button>
       <button id="btn-album" title="记忆相册" data-i18n-title="menu.album">💕</button>
       <button id="btn-history" title="历史回顾" data-i18n-title="menu.history">📜</button>
+      <button id="btn-gm" title="GM 控制台" class="gm-btn-trigger">🛠️</button>
+    </div>
+
+    <!-- GM 控制台面板 -->
+    <div id="gm-panel" class="panel hidden">
+      <div class="panel-header">
+        <h3>🛠️ GM 控制台</h3>
+        <button class="panel-close" id="close-gm">✕</button>
+      </div>
+      <div class="panel-content gm-content">
+        <!-- 数值修改 -->
+        <div class="gm-section">
+          <div class="gm-section-title">📊 数值修改</div>
+          <div class="gm-stat-row">
+            <label>📚 学业值</label>
+            <input type="range" id="gm-academics" min="0" max="100" value="25" />
+            <span id="gm-academics-val">25</span>
+          </div>
+          <div class="gm-stat-row">
+            <label>⚠️ 暴露风险</label>
+            <input type="range" id="gm-exposure" min="0" max="100" value="15" />
+            <span id="gm-exposure-val">15</span>
+          </div>
+          <div class="gm-stat-row">
+            <label>💫 自我认同</label>
+            <input type="range" id="gm-selfid" min="0" max="100" value="20" />
+            <span id="gm-selfid-val">20</span>
+          </div>
+          <div class="gm-stat-row">
+            <label>💗 念安好感</label>
+            <input type="range" id="gm-aff-nianan" min="0" max="100" value="25" />
+            <span id="gm-aff-nianan-val">25</span>
+          </div>
+          <div class="gm-stat-row">
+            <label>💜 诗韵好感</label>
+            <input type="range" id="gm-aff-shiyu" min="0" max="100" value="10" />
+            <span id="gm-aff-shiyu-val">10</span>
+          </div>
+          <div class="gm-stat-row">
+            <label>💙 朝露好感</label>
+            <input type="range" id="gm-aff-zhaolu" min="0" max="100" value="5" />
+            <span id="gm-aff-zhaolu-val">5</span>
+          </div>
+          <button class="gm-btn" id="gm-apply-stats">✅ 应用数值</button>
+        </div>
+
+        <!-- 时间跳转 -->
+        <div class="gm-section">
+          <div class="gm-section-title">📅 时间跳转</div>
+          <div class="gm-stat-row">
+            <label>跳到第几天</label>
+            <input type="number" id="gm-jump-day" min="1" max="30" value="30" class="gm-input-num" />
+          </div>
+          <button class="gm-btn" id="gm-jump">⏩ 跳转</button>
+        </div>
+
+        <!-- Flag 管理 -->
+        <div class="gm-section">
+          <div class="gm-section-title">🚩 Flag 管理</div>
+          <div class="gm-flag-grid" id="gm-flags">
+            <label><input type="checkbox" data-flag="truth_revealed" /> truth_revealed</label>
+            <label><input type="checkbox" data-flag="truth_path_C" /> truth_path_C</label>
+            <label><input type="checkbox" data-flag="brother_returned" /> brother_returned</label>
+            <label><input type="checkbox" data-flag="supported_brother" /> supported_brother</label>
+            <label><input type="checkbox" data-flag="contacted_brother" /> contacted_brother</label>
+            <label><input type="checkbox" data-flag="accepted_nianan" /> accepted_nianan</label>
+            <label><input type="checkbox" data-flag="accepted_shiyu" /> accepted_shiyu</label>
+            <label><input type="checkbox" data-flag="accepted_zhaolu" /> accepted_zhaolu</label>
+            <label><input type="checkbox" data-flag="confess_to_nianan" /> confess_to_nianan</label>
+            <label><input type="checkbox" data-flag="confess_to_shiyu" /> confess_to_shiyu</label>
+            <label><input type="checkbox" data-flag="confess_to_zhaolu" /> confess_to_zhaolu</label>
+            <label><input type="checkbox" data-flag="met_zhou_nianan" /> met_zhou_nianan</label>
+            <label><input type="checkbox" data-flag="met_lin_shiyu" /> met_lin_shiyu</label>
+            <label><input type="checkbox" data-flag="met_shen_zhaolu" /> met_shen_zhaolu</label>
+          </div>
+          <div class="gm-stat-row">
+            <label>自定义 Flag</label>
+            <input type="text" id="gm-custom-flag" placeholder="flag 名称" class="gm-input-text" />
+          </div>
+          <button class="gm-btn" id="gm-apply-flags">✅ 应用 Flags</button>
+        </div>
+
+        <!-- 路线锁定 -->
+        <div class="gm-section">
+          <div class="gm-section-title">🔒 路线锁定</div>
+          <select id="gm-route" class="gm-select">
+            <option value="">无（多线并行）</option>
+            <option value="zhou_nianan">周念安</option>
+            <option value="lin_shiyu">林诗韵</option>
+            <option value="shen_zhaolu">沈朝露</option>
+          </select>
+          <button class="gm-btn" id="gm-apply-route">✅ 应用路线</button>
+        </div>
+
+        <!-- 直接触发结局 -->
+        <div class="gm-section">
+          <div class="gm-section-title">🎬 触发结局</div>
+          <select id="gm-ending" class="gm-select">
+            <option value="TE_nianan">💗 True End: 新的名字（念安）</option>
+            <option value="TE_shiyu">💗 True End: 并肩的冠军（诗韵）</option>
+            <option value="TE_zhaolu">💗 True End: 未发表的报道（朝露）</option>
+            <option value="SE_brother">🔮 Secret End: 另一个我</option>
+            <option value="SE_harem">🔮 Secret End: 三线交织</option>
+            <option value="GE_nianan">💕 Good End: 未完的心意（念安）</option>
+            <option value="GE_shiyu">💕 Good End: 未说出口的话（诗韵）</option>
+            <option value="GE_zhaolu">💕 Good End: 未写完的故事（朝露）</option>
+            <option value="GE_multi">💕 Good End: 未做的选择</option>
+            <option value="NE_growth">😐 Normal End: 30天后</option>
+            <option value="NE_escape">😔 Normal End: 替身的终结</option>
+            <option value="BE_isolation">💔 Bad End: 众叛亲离</option>
+            <option value="BE_exposure">💔 Bad End: 身份暴露</option>
+            <option value="BE_exam">💔 Bad End: 考试失败</option>
+            <option value="BE_final_exam">💔 Bad End: 期末滑铁卢</option>
+          </select>
+          <button class="gm-btn gm-btn-danger" id="gm-trigger-ending">🎬 触发结局</button>
+          <button class="gm-btn" id="gm-trigger-final">🎯 按条件判定结局</button>
+        </div>
+
+        <!-- 其他工具 -->
+        <div class="gm-section">
+          <div class="gm-section-title">🔧 其他工具</div>
+          <button class="gm-btn" id="gm-unlock-cg">🖼️ 解锁所有 CG</button>
+          <button class="gm-btn gm-btn-danger" id="gm-reset-memory">🧹 重置所有 NPC 记忆</button>
+        </div>
+
+        <div class="gm-log" id="gm-log"></div>
+      </div>
     </div>
 
     <!-- 游玩指南面板 -->

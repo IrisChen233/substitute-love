@@ -1077,7 +1077,7 @@ html, body {
 
 #ending-screen.hidden { display: none; }
 
-.ending-content { text-align: center; max-width: 600px; padding: 40px; }
+.ending-content { text-align: center; max-width: 640px; padding: 40px; max-height: 90vh; overflow-y: auto; }
 
 .ending-title {
   font-family: var(--font-serif);
@@ -1123,6 +1123,65 @@ html, body {
 
 .btn-return-title:hover {
   background: linear-gradient(135deg, rgba(255, 105, 180, 0.5), rgba(147, 112, 219, 0.5));
+}
+
+/* ★ LLM 动态结局 - 多段叙事 */
+.ending-narrative {
+  text-align: left;
+  max-height: 45vh;
+  overflow-y: auto;
+  padding-right: 8px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 182, 193, 0.3) transparent;
+}
+
+.ending-narrative::-webkit-scrollbar { width: 4px; }
+.ending-narrative::-webkit-scrollbar-thumb { background: rgba(255, 182, 193, 0.3); border-radius: 2px; }
+
+.ending-paragraph {
+  margin: 0 0 1.2em 0;
+  text-indent: 2em;
+  opacity: 0;
+  animation: endingFadeIn 0.8s ease forwards;
+}
+
+.ending-paragraph:last-child {
+  margin-bottom: 0;
+}
+
+@keyframes endingFadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ★ AI 生成标签 */
+.ending-ai-label {
+  font-size: 12px;
+  color: rgba(255, 182, 193, 0.6);
+  margin-bottom: 24px;
+  letter-spacing: 0.5px;
+}
+
+/* ★ 生成中过渡动画 */
+.ending-generating {
+  text-align: center;
+}
+
+.ending-generating-text {
+  font-size: 18px;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.ending-generating-dots::after {
+  content: '';
+  animation: endingDots 1.5s infinite;
+}
+
+@keyframes endingDots {
+  0%   { content: ''; }
+  25%  { content: '.'; }
+  50%  { content: '..'; }
+  75%  { content: '...'; }
 }
 
 /* ★ 结局CG缩略图 */
@@ -2977,6 +3036,162 @@ html[lang="en"] .route-lock-name {
 html[lang="en"] .time-info {
   font-size: 12px;
   gap: 8px;
+}
+
+/* ======== GM 控制台 ======== */
+.gm-btn-trigger {
+  background: rgba(255, 165, 0, 0.2) !important;
+  border-color: rgba(255, 165, 0, 0.5) !important;
+}
+
+#gm-panel {
+  z-index: 5500;
+}
+
+.gm-content {
+  max-height: 70vh;
+  overflow-y: auto;
+}
+
+.gm-section {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  padding: 14px;
+  margin-bottom: 12px;
+}
+
+.gm-section-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: rgba(255, 200, 100, 0.9);
+  margin-bottom: 10px;
+}
+
+.gm-stat-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.gm-stat-row label {
+  min-width: 80px;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.gm-stat-row input[type="range"] {
+  flex: 1;
+  accent-color: #ffb347;
+}
+
+.gm-stat-row span {
+  min-width: 30px;
+  text-align: right;
+  font-size: 13px;
+  color: #ffb347;
+  font-weight: 600;
+}
+
+.gm-input-num {
+  width: 70px;
+  padding: 6px 10px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 6px;
+  color: white;
+  font-size: 14px;
+}
+
+.gm-input-text {
+  flex: 1;
+  padding: 6px 10px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 6px;
+  color: white;
+  font-size: 13px;
+}
+
+.gm-select {
+  width: 100%;
+  padding: 8px 10px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 6px;
+  color: white;
+  font-size: 13px;
+  margin-bottom: 8px;
+}
+
+.gm-select option {
+  background: #1a1a2e;
+  color: white;
+}
+
+.gm-btn {
+  width: 100%;
+  padding: 8px 16px;
+  margin-top: 6px;
+  background: rgba(255, 165, 0, 0.15);
+  border: 1px solid rgba(255, 165, 0, 0.3);
+  border-radius: 8px;
+  color: rgba(255, 200, 100, 0.9);
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.gm-btn:hover {
+  background: rgba(255, 165, 0, 0.25);
+}
+
+.gm-btn-danger {
+  background: rgba(220, 50, 50, 0.15);
+  border-color: rgba(220, 50, 50, 0.3);
+  color: rgba(255, 130, 130, 0.9);
+}
+
+.gm-btn-danger:hover {
+  background: rgba(220, 50, 50, 0.3);
+}
+
+.gm-flag-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px 12px;
+  margin-bottom: 8px;
+}
+
+.gm-flag-grid label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.6);
+  cursor: pointer;
+}
+
+.gm-flag-grid input[type="checkbox"] {
+  accent-color: #ffb347;
+}
+
+.gm-log {
+  margin-top: 12px;
+  padding: 8px;
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 6px;
+  font-size: 12px;
+  color: rgba(100, 255, 100, 0.8);
+  font-family: monospace;
+  max-height: 100px;
+  overflow-y: auto;
+  display: none;
+}
+
+.gm-log.active {
+  display: block;
 }
 
 /* ======== 响应式 ======== */
