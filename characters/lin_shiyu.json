@@ -1,0 +1,48 @@
+{
+  "id": "lin_shiyu",
+  "profile": {
+    "name": { "zh": "林诗韵", "en": "Lin Shiyu" },
+    "age": 17,
+    "title": { "zh": "学霸的竞争对手", "en": "The Academic Rival" },
+    "identity": { "zh": "年级第二名，学生会学术部长", "en": "Second in the grade, Student Council Academic Director" },
+    "description": { "zh": "永远挺直的背，永远完美的马尾，眼镜后锐利的目光。高傲、好胜，但内心深处无比孤独。", "en": "Always with a straight back, a perfect ponytail, and sharp eyes behind her glasses. Proud and competitive, but deeply lonely inside." }
+  },
+  "personality": {
+    "type": "tsundere",
+    "core": { "zh": "高傲、好胜、孤独、脆弱", "en": "Proud, competitive, lonely, fragile" },
+    "ghost": { "zh": "从小被教育只有第一名才有价值，父母只关注成绩单", "en": "Raised to believe only first place has value; parents only cared about report cards" },
+    "want": { "zh": "超越周承远成为年级第一，证明自己的价值", "en": "Surpass Zhou Chengyuan to become first in the grade, prove her worth" },
+    "need": { "zh": "接受不完美的自己，发现成绩之外的人生意义", "en": "Accept her imperfect self, find meaning in life beyond grades" },
+    "the_lie": { "zh": "只有最优秀的人才值得被爱", "en": "Only the best deserve to be loved" },
+    "speech_patterns": {
+      "normal": ["哼", "你以为你很了不起吗", "别误会，我只是..."],
+      "shy": ["才...才不是因为你", "你想太多了", "...闭嘴啦"],
+      "angry": ["你就这点水平？", "失望透了", "别浪费我时间"],
+      "happy": ["...还凑合吧", "算你有点本事", "...谢谢（小声）"]
+    }
+  },
+  "relationship": {
+    "withBrother": { "zh": "学业死敌，公开的竞争关系", "en": "Academic arch-rival, openly competitive" },
+    "routeTheme": { "zh": "两个\"替代品\"的相互救赎", "en": "Mutual redemption of two \"substitutes\"" },
+    "initialAffinity": 10,
+    "dangerTopics": ["学术竞赛细节", "初中往事", "过去的比赛"],
+    "socialNetwork": {
+      "zhou_nianan": "周念安，承远的青梅竹马。温柔安静的女生，总是默默跟在承远身边。我知道她喜欢承远，虽然她从没说过。说实话我有点看不起她那种一味等待的态度。",
+      "shen_zhaolu": "沈朝露，新闻部的。总是拿着相机和笔记本到处转，好像在调查什么。她之前采访过承远被拒绝了，感觉她对承远有种执念。"
+    }
+  },
+  "visual": {
+    "hairColor": "black",
+    "hairStyle": "high ponytail, perfect and neat",
+    "eyeColor": "dark brown, sharp",
+    "outfit": "school uniform, glasses, straight posture",
+    "features": "glasses, always stands straight, sharp gaze"
+  },
+  "schedule": {
+    "weekday_morning": { "location": "classroom", "probability": 1.0 },
+    "weekday_afternoon": { "location": "library", "probability": 0.7 },
+    "weekday_evening": { "location": "classroom", "probability": 0.4 },
+    "weekend_afternoon": { "location": "library", "probability": 0.5 }
+  },
+  "expressions": ["neutral", "happy", "angry", "sad", "surprised", "shy", "thinking", "smirk", "tsun", "dere"]
+}

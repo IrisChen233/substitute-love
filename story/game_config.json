@@ -1,0 +1,37 @@
+{
+  "game": {
+    "title": "替身恋人",
+    "subtitle": "30天校园恋爱模拟",
+    "totalDays": 30,
+    "slotsPerDay": ["morning", "afternoon", "evening"],
+    "startDay": 1
+  },
+  "phases": [
+    { "id": "survival", "name": "生存期", "startDay": 1, "endDay": 5, "description": "通过期中考试，证明自己是周承远", "focusHint": "学业70% + 社交30%" },
+    { "id": "icebreak", "name": "破冰期", "startDay": 6, "endDay": 10, "description": "深化关系，同时维持周承远人设", "focusHint": "学业50% + 社交50%" },
+    { "id": "deepening", "name": "深入期", "startDay": 11, "endDay": 20, "description": "推进主攻略线，应对身份危机", "focusHint": "主线60% + 伪装40%" },
+    { "id": "decision", "name": "抉择期", "startDay": 21, "endDay": 30, "description": "做出最终抉择，迎接结局", "focusHint": "情感70% + 收尾30%" }
+  ],
+  "locations": [
+    { "id": "classroom", "name": "教室", "icon": "🏫", "background": "classroom.png", "bgm": "daily_bgm.wav", "description": { "zh": "S市第一高中的教室，窗外是操场", "en": "Classroom of S City No. 1 High School, overlooking the playground" } },
+    { "id": "library", "name": "图书馆", "icon": "📚", "background": "library.png", "bgm": "calm_bgm.wav", "description": { "zh": "安静的图书馆，昏黄的灯光", "en": "The quiet library, bathed in soft warm light" } },
+    { "id": "rooftop", "name": "天台", "icon": "🌅", "background": "rooftop.png", "bgm": "romantic_bgm.wav", "description": { "zh": "俯瞰整个城市的天台，是周承远最爱的地方", "en": "The rooftop overlooking the entire city, Zhou Chengyuan's favorite spot" } },
+    { "id": "newsroom", "name": "新闻部", "icon": "📰", "background": "newsroom.png", "bgm": "tense_bgm.wav", "description": { "zh": "堆满资料和照片的新闻部教室", "en": "The newsroom classroom, filled with files and photos" } },
+    { "id": "schoolpath", "name": "校园小径", "icon": "🌿", "background": "schoolpath.png", "bgm": "daily_bgm.wav", "description": { "zh": "林荫道，鸟鸣声此起彼伏", "en": "A tree-lined path, filled with birdsong" } },
+    { "id": "cafeteria", "name": "食堂", "icon": "🍜", "background": "cafeteria.png", "bgm": "daily_bgm.wav", "description": { "zh": "热闹的学校食堂", "en": "The bustling school cafeteria" } },
+    { "id": "cafe", "name": "咖啡店", "icon": "☕", "background": "cafe.png", "bgm": "romantic_bgm.wav", "description": { "zh": "学校附近的咖啡店，温暖的灯光", "en": "A cozy cafe near the school, with warm lighting" } },
+    { "id": "dorm", "name": "宿舍", "icon": "🏠", "background": "dorm.png", "bgm": "calm_bgm.wav", "description": { "zh": "安静的宿舍房间，你独处的空间", "en": "A quiet dorm room, your private space" } },
+    { "id": "riverside", "name": "河边长椅", "icon": "🌊", "background": "riverside.png", "bgm": "romantic_bgm.wav", "description": { "zh": "河边的长椅", "en": "A bench by the riverside" } },
+    { "id": "auditorium", "name": "学校礼堂", "icon": "🎭", "background": "auditorium.png", "bgm": "tense_bgm.wav", "description": { "zh": "正式的学校礼堂", "en": "The formal school auditorium" } }
+  ],
+  "initialStats": {
+    "academics": 25,
+    "exposureRisk": 15,
+    "behaviorIndex": 0,
+    "selfIdentity": 20,
+    "affinityShiyu": 10,
+    "affinityNianan": 25,
+    "affinityZhaolu": 5
+  },
+  "weekdays": ["mon", "tue", "wed", "thu", "fri", "sat", "sun"]
+}

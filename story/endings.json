@@ -1,0 +1,227 @@
+{
+  "endings": {
+    "TE_nianan": {
+      "id": "TE_nianan",
+      "name": { "zh": "新的名字", "en": "A New Name" },
+      "type": "true_end",
+      "heroine": "zhou_nianan",
+      "cg": "nianan_08_true_ending.png",
+      "condition": {
+        "lockedRoute": "zhou_nianan",
+        "flag": "accepted_nianan",
+        "minAffinityNianan": 80,
+        "minSelfIdentity": 50
+      },
+      "title": { "zh": "💗 True End: 新的名字", "en": "💗 True End: A New Name" },
+      "description": { "zh": "放下过去，拥抱现在。她不再等待记忆中的那个人，而是选择了眼前真实的你。你用自己的名字，重新开始了这段感情。", "en": "Let go of the past, embrace the present. She no longer waits for the person in her memories, but chooses the real you before her eyes. You start this relationship anew, with your own name." }
+    },
+    "TE_shiyu": {
+      "id": "TE_shiyu",
+      "name": { "zh": "并肩的冠军", "en": "Champions Together" },
+      "type": "true_end",
+      "heroine": "lin_shiyu",
+      "cg": "shiyu_08_true_ending.png",
+      "condition": {
+        "lockedRoute": "lin_shiyu",
+        "flag": "accepted_shiyu",
+        "minAffinityShiyu": 80,
+        "minSelfIdentity": 50
+      },
+      "title": { "zh": "💗 True End: 并肩的冠军", "en": "💗 True End: Champions Together" },
+      "description": { "zh": "两个「替代品」的相互救赎。她不再执着于第一名，你不再只是替代品。你们找到了属于自己的位置——不是竞争对手，而是并肩前行的伙伴。", "en": "The mutual redemption of two 'substitutes'. She no longer obsesses over first place, and you're no longer just a replacement. You find your own place — not as rivals, but as partners walking side by side." }
+    },
+    "TE_zhaolu": {
+      "id": "TE_zhaolu",
+      "name": { "zh": "未发表的报道", "en": "The Unpublished Report" },
+      "type": "true_end",
+      "heroine": "shen_zhaolu",
+      "cg": "zhaolu_08_true_ending.png",
+      "condition": {
+        "lockedRoute": "shen_zhaolu",
+        "flag": "accepted_zhaolu",
+        "minAffinityZhaolu": 80,
+        "minSelfIdentity": 50
+      },
+      "title": { "zh": "💗 True End: 未发表的报道", "en": "💗 True End: The Unpublished Report" },
+      "description": { "zh": "真相与善意的辩证。她学会了信任，你学会了坦诚。那篇报道永远留在了抽屉里，但你们的故事才刚刚开始。", "en": "The dialectic of truth and kindness. She learned to trust, you learned to be honest. That report stayed in the drawer forever, but your story is just beginning." }
+    },
+    "SE_brother": {
+      "id": "SE_brother",
+      "name": { "zh": "另一个我", "en": "The Other Me" },
+      "type": "secret_end",
+      "cg": "common_04_brothers_reunion.png",
+      "condition": {
+        "flag": "brother_returned",
+        "flag2": "supported_brother",
+        "minSelfIdentity": 90
+      },
+      "title": { "zh": "🔮 Secret End: 另一个我", "en": "🔮 Secret End: The Other Me" },
+      "description": { "zh": "哥哥回来了，你们兄弟俩第一次真正面对面。从今天开始，不再有替身，只有两个真实的人，用自己的名字活着。", "en": "Your brother is back, and for the first time, you face each other as yourselves. From today, no more substitutes — just two real people, living under their own names." }
+    },
+    "SE_harem": {
+      "id": "SE_harem",
+      "name": { "zh": "三线交织", "en": "Three Intertwined Paths" },
+      "type": "secret_end",
+      "cg": "common_05_first_day.png",
+      "condition": {
+        "noLockedRoute": true,
+        "minAffinityNianan": 50,
+        "minAffinityShiyu": 50,
+        "minAffinityZhaolu": 50,
+        "minSelfIdentity": 70
+      },
+      "title": { "zh": "🔮 Secret End: 三线交织", "en": "🔮 Secret End: Three Intertwined Paths" },
+      "description": { "zh": "你没有选择任何一个人，但每个人都因为你而改变了。念安学会了放手，诗韵学会了认输，朝露学会了信任。而你，终于找到了自己。也许这就是最好的结局——不是属于谁的故事，而是所有人一起成长的故事。", "en": "You didn't choose anyone, but everyone changed because of you. Nian'an learned to let go, Shiyu learned to accept defeat, Zhaolu learned to trust. And you finally found yourself. Perhaps this is the best ending — not anyone's story, but a story of growing together." }
+    },
+    "GE_nianan": {
+      "id": "GE_nianan",
+      "name": { "zh": "未完的心意", "en": "Unfinished Feelings" },
+      "type": "good_end",
+      "heroine": "zhou_nianan",
+      "cg": "nianan_03_moonlit_walk.png",
+      "condition": {
+        "lockedRoute": "zhou_nianan",
+        "minAffinityNianan": 60,
+        "maxSelfIdentity": 49
+      },
+      "title": { "zh": "💕 Good End: 未完的心意", "en": "💕 Good End: Unfinished Feelings" },
+      "description": { "zh": "真相公开后，念安原谅了你，但你还没有找到真正的自己。她说「等你想清楚了，再来找我」。这不是结束，而是一个约定。", "en": "After the truth came out, Nian'an forgave you, but you haven't found yourself yet. She said 'Come find me when you've figured it out.' This isn't an ending, but a promise." }
+    },
+    "GE_shiyu": {
+      "id": "GE_shiyu",
+      "name": { "zh": "未说出口的话", "en": "Unspoken Words" },
+      "type": "good_end",
+      "heroine": "lin_shiyu",
+      "cg": "shiyu_02_rooftop_sunset.png",
+      "condition": {
+        "lockedRoute": "lin_shiyu",
+        "minAffinityShiyu": 60,
+        "maxSelfIdentity": 49
+      },
+      "title": { "zh": "💕 Good End: 未说出口的话", "en": "💕 Good End: Unspoken Words" },
+      "description": { "zh": "真相公开后，诗韵不再把你当对手，但你还没有成为真正的自己。她说「等你变强了再告诉你」。有些话，需要两个完整的人才能说出口。", "en": "After the truth came out, Shiyu stopped seeing you as a rival, but you haven't become your true self. She said 'I'll tell you when you're stronger.' Some words need two complete people to say." }
+    },
+    "GE_zhaolu": {
+      "id": "GE_zhaolu",
+      "name": { "zh": "未写完的故事", "en": "An Unfinished Story" },
+      "type": "good_end",
+      "heroine": "shen_zhaolu",
+      "cg": "zhaolu_04_secret_meeting.png",
+      "condition": {
+        "lockedRoute": "shen_zhaolu",
+        "minAffinityZhaolu": 60,
+        "maxSelfIdentity": 49
+      },
+      "title": { "zh": "💕 Good End: 未写完的故事", "en": "💕 Good End: An Unfinished Story" },
+      "description": { "zh": "真相公开后，朝露把30天的记录交给了你，但故事还没有结局。她在等你找到自己，然后告诉她这个故事该怎么写下去。", "en": "After the truth came out, Zhaolu gave you her 30-day records, but the story has no ending yet. She's waiting for you to find yourself, then tell her how this story should continue." }
+    },
+    "GE_multi": {
+      "id": "GE_multi",
+      "name": { "zh": "未做的选择", "en": "The Choice Not Made" },
+      "type": "good_end",
+      "cg": "common_05_first_day.png",
+      "condition": {
+        "noLockedRoute": true,
+        "anyAccepted": true,
+        "minSelfIdentity": 50
+      },
+      "title": { "zh": "💕 Good End: 未做的选择", "en": "💕 Good End: The Choice Not Made" },
+      "description": { "zh": "有人向你告白，你也接受了。但你始终没有做出最终的选择。也许是因为害怕伤害谁，也许是因为还没准备好。毕业那天，你独自走出校门，手机里存着未发出的消息。有些选择，错过了就是错过了。", "en": "Someone confessed to you, and you accepted. But you never made the final choice. Perhaps out of fear of hurting someone, or perhaps not being ready. On graduation day, you walked out alone, with unsent messages on your phone. Some choices, once missed, are missed forever." }
+    },
+    "NE_growth": {
+      "id": "NE_growth",
+      "name": { "zh": "30天后", "en": "After 30 Days" },
+      "type": "normal_end",
+      "cg": "common_05_first_day.png",
+      "condition": {
+        "minSelfIdentity": 40
+      },
+      "title": { "zh": "😐 Normal End: 30天后", "en": "😐 Normal End: After 30 Days" },
+      "description": { "zh": "真相公开后，你没有被击垮。虽然没有留下刻骨铭心的羁绊，但你不再是那个没有存在感的周承逸了。你学会了做自己，也没那么可怕。", "en": "After the truth came out, you weren't broken. Though you didn't forge unforgettable bonds, you're no longer the invisible Zhou Chengyi. You learned that being yourself isn't so scary." }
+    },
+    "NE_escape": {
+      "id": "NE_escape",
+      "name": { "zh": "替身的终结", "en": "The End of the Substitute" },
+      "type": "normal_end",
+      "cg": "common_06_truth_revealed.png",
+      "condition": {
+        "maxSelfIdentity": 39
+      },
+      "title": { "zh": "😔 Normal End: 替身的终结", "en": "😔 Normal End: The End of the Substitute" },
+      "description": { "zh": "真相公开后，她们原谅了你，但你还是选择了逃避。不是因为害怕惩罚，而是因为不知道「周承逸」到底是谁。也许有一天你会回来，也许不会。", "en": "After the truth came out, they forgave you, but you chose to run away. Not from punishment, but because you don't know who 'Zhou Chengyi' really is. Maybe you'll come back someday. Maybe not." }
+    },
+    "BE_isolation": {
+      "id": "BE_isolation",
+      "name": { "zh": "众叛亲离", "en": "Abandoned by All" },
+      "type": "bad_end",
+      "cg": "common_06_truth_revealed.png",
+      "condition": {
+        "maxAffinityNianan": 29,
+        "maxAffinityShiyu": 29,
+        "maxAffinityZhaolu": 29
+      },
+      "title": { "zh": "💔 Bad End: 众叛亲离", "en": "💔 Bad End: Abandoned by All" },
+      "description": { "zh": "真相公开后，没有人愿意为你说话。30天的冒充生活，你连一个真正的朋友都没有交到。你独自离开，身后是空荡荡的校园。", "en": "After the truth came out, no one spoke up for you. In 30 days of impersonation, you didn't make a single real friend. You left alone, with an empty campus behind you." }
+    },
+    "BE_exposure": {
+      "id": "BE_exposure",
+      "name": { "zh": "身份暴露", "en": "Identity Exposed" },
+      "type": "bad_end",
+      "cg": "common_02_birthday_crisis.png",
+      "condition": {
+        "minExposureRisk": 100,
+        "notFlag": "truth_revealed"
+      },
+      "title": { "zh": "💔 Bad End: 身份暴露", "en": "💔 Bad End: Identity Exposed" },
+      "description": { "zh": "暴露风险在第25天之前就累积到了极限。你的真实身份被公开，学校、父母、同学...所有人都知道了真相。你被勒令退学，名誉扫地。", "en": "Exposure risk peaked before Day 25. Your true identity was revealed. School, parents, classmates... everyone knows the truth. You were expelled in disgrace." }
+    },
+    "BE_exam": {
+      "id": "BE_exam",
+      "name": { "zh": "考试失败", "en": "Exam Failed" },
+      "type": "bad_end",
+      "cg": "common_03_final_exam.png",
+      "condition": {
+        "examFailed": true
+      },
+      "title": { "zh": "💔 Bad End: 考试失败", "en": "💔 Bad End: Exam Failed" },
+      "description": { "zh": "学业值不足，期中/期末考试惨遭滑铁卢。年级第一考出倒数成绩，身份当场暴露。你的冒充之旅戛然而止。", "en": "With insufficient academics, you bombed the midterm/final. The top student scoring near the bottom exposed your identity immediately. Your impersonation ended abruptly." }
+    },
+    "BE_final_exam": {
+      "id": "BE_final_exam",
+      "name": { "zh": "期末滑铁卢", "en": "Final Exam Disaster" },
+      "type": "bad_end",
+      "cg": "common_03_final_exam.png",
+      "condition": {
+        "examFailed": true,
+        "day": 20
+      },
+      "title": { "zh": "💔 Bad End: 期末滑铁卢", "en": "💔 Bad End: Final Exam Disaster" },
+      "description": { "zh": "期末考试失败，年级第一考出班级中下的成绩。老师紧急约谈，同学议论纷纷。你的真实身份被揭穿。", "en": "Failed the final exam. The top student scoring below average. Teachers called an emergency meeting, classmates gossiped. Your true identity was exposed." }
+    }
+  },
+  "endingPriority": [
+    "SE_brother",
+    "SE_harem",
+    "TE_nianan",
+    "TE_shiyu",
+    "TE_zhaolu",
+    "GE_nianan",
+    "GE_shiyu",
+    "GE_zhaolu",
+    "GE_multi",
+    "BE_isolation",
+    "NE_escape",
+    "NE_growth",
+    "BE_exposure",
+    "BE_exam",
+    "BE_final_exam"
+  ],
+  "endingStats": {
+    "totalEndings": 15,
+    "trueEndings": 3,
+    "goodEndings": 4,
+    "normalEndings": 2,
+    "badEndings": 4,
+    "secretEndings": 2
+  }
+}

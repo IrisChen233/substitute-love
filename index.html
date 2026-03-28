@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <style>html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#0a0a1a}</style>
+  <title>替身恋人 - 30天校园恋爱模拟</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700&family=Noto+Sans+SC:wght@300;400;500;700&family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div id="game-container">
+    <!-- 背景 -->
+    <div id="game-background">
+      <img id="bg-img" src="" alt="" />
+    </div>
+
+    <!-- 标题画面 -->
+    <div id="title-screen">
+      <img id="title-cover" src="assets/cover.png" alt="替身恋人" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;pointer-events:none;" />
+      <div class="title-content">
+        <div class="title-logo" data-i18n="title.logo">替身恋人</div>
+        <div class="title-sub" data-i18n="title.sub">Substitute Love</div>
+        <div class="title-tagline" data-i18n="title.tagline">在扮演别人的30天里，找到真正的自己。</div>
+        <div class="title-buttons">
+          <button id="btn-new-game" class="title-btn" data-i18n="title.newGame">开始新游戏</button>
+          <button id="btn-continue" class="title-btn" disabled data-i18n="title.continueGame">继续游戏</button>
+        </div>
+        <div class="title-lang-switch" id="title-lang-switch">
+          <button class="lang-btn" data-lang="zh-CN">中文</button>
+          <button class="lang-btn" data-lang="en-US">English</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 日期卡片 -->
+    <div id="date-card">
+      <div class="date-card-content">
+        <div class="date-card-day" id="date-card-day-label">Day 1</div>
+        <div class="date-card-text" id="date-card-text">周一 · ☀️ 晴 · 生存期</div>
+      </div>
+    </div>
+
+    <!-- 转场遮罩 -->
+    <div id="transition-overlay"></div>
+
+    <!-- 时间显示 -->
+    <div id="time-display" class="hidden"></div>
+
+    <!-- 角色立绘 -->
+    <div id="character-layer">
+      <img id="character-sprite" src="" alt="character" />
+    </div>
+
+    <!-- 菜单按钮 -->
+    <div id="menu-buttons" class="hidden">
+      <button id="btn-guide" title="游玩指南" data-i18n-title="menu.guide">❓</button>
+      <button id="btn-settings" title="LLM 设置" data-i18n-title="menu.settings">⚙️</button>
+      <button id="btn-saveload" title="存档/读档" data-i18n-title="menu.saveload">💾</button>
+      <button id="btn-route" title="路线锁定" data-i18n-title="menu.route">🔒</button>
+      <button id="btn-album" title="记忆相册" data-i18n-title="menu.album">💕</button>
+      <button id="btn-history" title="历史回顾" data-i18n-title="menu.history">📜</button>
+    </div>
+
+    <!-- 游玩指南面板 -->
+    <div id="guide-panel" class="panel hidden">
+      <div class="panel-header">
+        <h3 data-i18n="guide.title">📖 游玩指南</h3>
+        <button class="panel-close" id="close-guide">✕</button>
+      </div>
+      <div class="panel-content guide-content">
+        <div class="guide-section">
+          <h4 data-i18n="guide.identityTitle">🎮 你的身份</h4>
+          <p data-i18n-html="guide.identityP1">你是<b>周承逸</b>，一个学渣。你在冒充双胞胎哥哥<b>周承远</b>——S市第一高中的年级第一。</p>
+          <p data-i18n-html="guide.identityP2">你必须在<b>30天</b>内完成这场伪装，同时在三个女孩之间做出选择。</p>
+        </div>
+        <div class="guide-section">
+          <h4 data-i18n="guide.rhythmTitle">🗓️ 每日节奏</h4>
+          <p data-i18n-html="guide.rhythmIntro">每天分为<b>三个时段</b>：</p>
+          <div class="guide-stat" data-i18n-html="guide.rhythmMorning">🌅 <b>早晨</b> — 剧情事件自动推进，你无法选择行动。</div>
+          <div class="guide-stat" data-i18n-html="guide.rhythmAfternoon">☀️ <b>午休</b> — 第一个自由行动时段。可以学习、探索、约人独处。</div>
+          <div class="guide-stat" data-i18n-html="guide.rhythmEvening">🌆 <b>放学后</b> — 第二个自由行动时段。可以深聊、同行、回宿舍。</div>
+          <p style="color:rgba(255,255,255,0.5);font-size:12px;margin-top:4px" data-i18n="guide.rhythmHint">每个时段只能选择一个行动，请谨慎规划。</p>
+        </div>
+        <div class="guide-section">
+          <h4 data-i18n="guide.chatTitle">💬 自由对话 — 核心玩法</h4>
+          <p data-i18n-html="guide.chatIntro">遇到角色后可以进入<b>AI自由对话</b>。你说的每一句话都会影响游戏走向：</p>
+          <div class="guide-stat" data-i18n-html="guide.chatMemory">🧠 <b>角色记忆</b> — 她们会记住你说过的话、做过的事。前后矛盾会引起怀疑。</div>
+          <div class="guide-stat" data-i18n-html="guide.chatEmotion">💕 <b>情感变化</b> — 对话中的态度直接影响好感度。真诚比讨好更有效。</div>
+          <div class="guide-stat" data-i18n-html="guide.chatExposure">⚠️ <b>暴露判定</b> — 每次对话结束后，AI会判定你是否说漏了嘴。说错话可能直接Game Over。</div>
+          <div class="guide-stat" data-i18n-html="guide.chatBehavior">📍 <b>影响行为</b> — 愉快的对话会让角色第二天更可能出现在你身边。</div>
+          <p style="color:rgba(255,255,255,0.5);font-size:12px;margin-top:4px" data-i18n="guide.chatHint">💡 点击「AI建议」可以获得对话提示，但最终选择权在你。</p>
+        </div>
+        <div class="guide-section">
+          <h4 data-i18n="guide.statsTitle">📊 数值说明</h4>
+          <div class="guide-stat" data-i18n-html="guide.statsAcademics">📚 <b>学业值</b> — 考试及格线60。Day5期中考试，低于60直接暴露(Game Over)。</div>
+          <div class="guide-stat" data-i18n-html="guide.statsExposure">⚠️ <b>暴露风险</b> — 身份被识破的危险度。达到100游戏结束。</div>
+          <div class="guide-stat" data-i18n-html="guide.statsSelf">💫 <b>自我认同</b> — 你是否找到了真正的自己。影响最终结局品质。</div>
+          <div class="guide-stat" data-i18n-html="guide.statsAffinity">💜💗💙 <b>好感度</b> — 每个阶段有上限，需要推进剧情才能解锁更高好感。Day21强制选择路线。</div>
+        </div>
+        <div class="guide-section">
+          <h4 data-i18n="guide.phaseTitle">⚡ 阶段攻略</h4>
+          <p data-i18n="guide.phaseSurvival">📌 <b>生存期</b>(Day1-5): 优先学业！考试必须过60分。</p>
+          <p data-i18n="guide.phaseIcebreak">📌 <b>破冰期</b>(Day6-10): 别太用功——周承远从不死读书。平衡学业和社交。</p>
+          <p data-i18n="guide.phaseDeepening">📌 <b>深入期</b>(Day11-20): 推进感情线，应对身份危机。</p>
+          <p data-i18n="guide.phaseDecision">📌 <b>抉择期</b>(Day21-30): 一切都到了该有答案的时候。</p>
+        </div>
+        <div class="guide-section">
+          <h4 data-i18n="guide.tipsTitle">💡 生存技巧</h4>
+          <p data-i18n="guide.tip1">• 模仿周承远的行为（天台独处、高效学习）可以降低暴露风险，但会压抑自我</p>
+          <p data-i18n="guide.tip2">• 朝露是新闻部记者，和她聊天暴露风险更高——她一直在调查你</p>
+          <p data-i18n="guide.tip3">• 好感度≥20可以邀请角色独处约会，触发更深入的对话</p>
+          <p data-i18n="guide.tip4">• 角色会根据你的行为产生「心声」——打开记忆相册可以窥见她们的真实想法</p>
+          <p data-i18n="guide.tip5">• 每个行动都有取舍：学业↑通常意味着暴露↑，伪装↑意味着自我↓</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 状态面板 -->
+    <div id="status-panel" class="hidden"></div>
+
+    <!-- NPC信息条 -->
+    <div id="npc-info-bar" class="hidden">
+      <span id="npc-display-name"></span>
+      <span id="npc-relationship"></span>
+    </div>
+
+    <!-- 对话框 -->
+    <div id="dialogue-box" class="hidden">
+      <div id="dialogue-name"></div>
+      <div id="dialogue-text"></div>
+      <div id="dialogue-indicator">▼</div>
+    </div>
+
+    <!-- 选项面板 -->
+    <div id="choice-panel" class="hidden"></div>
+
+    <!-- 行动选择面板 -->
+    <div id="action-panel" class="hidden"></div>
+
+    <!-- AI建议面板 -->
+    <div id="ai-suggestions" class="hidden">
+      <div class="ai-suggestions-header">
+        <span data-i18n="dialogue.aiSuggestLabel">✨ AI 建议</span>
+        <button id="close-suggestions">✕</button>
+      </div>
+      <div id="ai-suggestions-list"></div>
+    </div>
+
+    <!-- 聊天输入 -->
+    <div id="input-area" class="hidden">
+      <div id="quick-actions">
+        <button class="quick-btn ai-suggest-btn" id="btn-ai-suggest" data-i18n="dialogue.aiSuggestLabel">✨ AI建议</button>
+      </div>
+      <div id="chat-row">
+        <input type="text" id="chat-input" placeholder="输入你想说的话..." data-i18n-placeholder="dialogue.chatPlaceholder" />
+        <button id="btn-send" data-i18n="dialogue.send">发送</button>
+        <button id="btn-end-interaction" class="hidden" data-i18n="dialogue.leave">离开 🚶</button>
+      </div>
+    </div>
+
+    <!-- 结局画面 -->
+    <div id="ending-screen" class="hidden"></div>
+
+    <!-- 游戏设置面板 -->
+    <div id="settings-panel" class="panel hidden">
+      <div class="panel-header">
+        <h3 data-i18n="settings.title">⚙️ 游戏设置</h3>
+        <button class="panel-close">✕</button>
+      </div>
+      <div class="panel-content settings-content">
+        <!-- 语言设置 -->
+        <div class="settings-section">
+          <div class="section-title">
+            <span class="section-icon">🌐</span>
+            <span data-i18n="lang.label">语言</span>
+          </div>
+          <div class="setting-group">
+            <div class="setting-item setting-row-inline">
+              <div class="lang-switch-group" id="settings-lang-switch">
+                <button class="lang-btn" data-lang="zh-CN">中文</button>
+                <button class="lang-btn" data-lang="en-US">English</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- TTS 语音设置 -->
+        <div class="settings-section">
+          <div class="section-title">
+            <span class="section-icon">🔊</span>
+            <span data-i18n="settings.voiceSection">语音设置</span>
+            <span class="section-badge">TTS</span>
+          </div>
+          
+          <div class="setting-group">
+            <div class="setting-item">
+              <label class="setting-label" data-i18n="settings.ttsProvider">TTS 提供商</label>
+              <select id="tts-provider" class="setting-select">
+                <option value="minimax" data-i18n="settings.minimaxOption">🎯 MiniMax（中文推荐）</option>
+                <option value="volcano" data-i18n="settings.volcanoOption">🔥 火山引擎</option>
+                <option value="elevenlabs" data-i18n="settings.elevenlabsOption">ElevenLabs</option>
+                <option value="google" data-i18n="settings.googleOption">Google Cloud TTS</option>
+              </select>
+            </div>
+            
+            <!-- 动态显示的配置区域 -->
+            <div id="tts-config-area">
+              <!-- MiniMax 配置 -->
+              <div class="tts-provider-config" data-provider="minimax">
+                <div class="setting-item">
+                  <label class="setting-label" data-i18n="settings.apiKey">API Key</label>
+                  <div class="setting-input-wrap">
+                    <input type="password" id="tts-minimax-key" class="setting-input" placeholder="输入 MiniMax API Key" data-i18n-placeholder="settings.placeholderMinimax" />
+                  </div>
+                  <div class="setting-hint">
+                    <a href="https://platform.minimax.io/user-center/basic-information/interface-key" target="_blank" data-i18n="settings.getApiKey">获取 API Key →</a>
+                  </div>
+                </div>
+              </div>
+              
+              <!-- 火山引擎配置 -->
+              <div class="tts-provider-config" data-provider="volcano" style="display:none;">
+                <div class="setting-item">
+                  <label class="setting-label" data-i18n="settings.appId">App ID</label>
+                  <div class="setting-input-wrap">
+                    <input type="text" id="tts-volcano-appid" class="setting-input" placeholder="输入 App ID" data-i18n-placeholder="settings.placeholderAppId" />
+                  </div>
+                </div>
+                <div class="setting-item">
+                  <label class="setting-label" data-i18n="settings.accessToken">Access Token</label>
+                  <div class="setting-input-wrap">
+                    <input type="password" id="tts-volcano-token" class="setting-input" placeholder="输入 Access Token" data-i18n-placeholder="settings.placeholderAccessToken" />
+                  </div>
+                  <div class="setting-hint">
+                    <a href="https://console.volcengine.com/speech/service/8" target="_blank" data-i18n="settings.getCreds">获取凭证 →</a>
+                  </div>
+                </div>
+              </div>
+              
+              <!-- ElevenLabs 配置 -->
+              <div class="tts-provider-config" data-provider="elevenlabs" style="display:none;">
+                <div class="setting-item">
+                  <label class="setting-label" data-i18n="settings.apiKey">API Key</label>
+                  <div class="setting-input-wrap">
+                    <input type="password" id="tts-elevenlabs-key" class="setting-input" placeholder="输入 ElevenLabs API Key" data-i18n-placeholder="settings.placeholderElevenlabs" />
+                  </div>
+                  <div class="setting-hint">
+                    <a href="https://elevenlabs.io/" target="_blank" data-i18n="settings.getCreds">获取凭证 →</a>
+                  </div>
+                </div>
+              </div>
+              
+              <!-- Google 配置 -->
+              <div class="tts-provider-config" data-provider="google" style="display:none;">
+                <div class="setting-item">
+                  <label class="setting-label" data-i18n="settings.apiKey">API Key</label>
+                  <div class="setting-input-wrap">
+                    <input type="password" id="tts-google-key" class="setting-input" placeholder="输入 Google Cloud API Key" data-i18n-placeholder="settings.placeholderGoogle" />
+                  </div>
+                  <div class="setting-hint">
+                    <a href="https://console.cloud.google.com/" target="_blank" data-i18n="settings.getCreds">获取凭证 →</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <div class="setting-item setting-row-inline">
+              <label class="setting-label" data-i18n="settings.voiceToggle">语音开关</label>
+              <label class="switch">
+                <input type="checkbox" id="tts-enabled">
+                <span class="slider"></span>
+              </label>
+            </div>
+            
+            <div class="setting-item setting-row-inline">
+              <label class="setting-label" data-i18n="settings.voiceVolume">语音音量</label>
+              <div class="volume-control">
+                <input type="range" id="tts-volume" min="0" max="100" value="80" class="volume-slider" />
+                <span id="tts-volume-value" class="volume-value">80%</span>
+              </div>
+            </div>
+          </div>
+          
+          <div class="setting-footer">
+            <span id="tts-status" class="status-text"></span>
+            <button id="btn-test-tts" class="btn-test" data-i18n="settings.testVoice">🔊 测试语音</button>
+            <button id="btn-generate-tts" class="btn-test" data-i18n="settings.pregenVoice" title="预生成所有剧情对话的语音文件，之后播放无需调用API">📥 预生成语音</button>
+          </div>
+          <!-- 预生成进度条 -->
+          <div id="tts-generate-progress" style="display:none; margin-top:8px;">
+            <div style="display:flex; justify-content:space-between; font-size:12px; color:#aaa; margin-bottom:4px;">
+              <span id="tts-gen-label" data-i18n="settings.preparing">准备中...</span>
+              <span id="tts-gen-count">0/0</span>
+            </div>
+            <div style="background:#333; border-radius:4px; height:6px; overflow:hidden;">
+              <div id="tts-gen-bar" style="background:linear-gradient(90deg,#4fc3f7,#81c784); height:100%; width:0%; transition:width 0.3s;"></div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- BGM 背景音乐设置 -->
+        <div class="settings-section">
+          <div class="section-title">
+            <span class="section-icon">🎵</span>
+            <span data-i18n="settings.bgmSection">背景音乐</span>
+          </div>
+          
+          <div class="setting-group">
+            <div class="setting-item setting-row-inline">
+              <label class="setting-label" data-i18n="settings.bgmToggle">音乐开关</label>
+              <label class="switch">
+                <input type="checkbox" id="bgm-enabled" checked>
+                <span class="slider"></span>
+              </label>
+            </div>
+            
+            <div class="setting-item setting-row-inline">
+              <label class="setting-label" data-i18n="settings.bgmVolume">音乐音量</label>
+              <div class="volume-control">
+                <input type="range" id="bgm-volume" min="0" max="100" value="30" class="volume-slider" />
+                <span id="bgm-volume-value" class="volume-value">30%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- LLM 设置 -->
+        <div class="settings-section">
+          <div class="section-title">
+            <span class="section-icon">🤖</span>
+            <span data-i18n="settings.llmSection">AI 对话设置</span>
+          </div>
+          
+          <div class="setting-group">
+            <div class="setting-item">
+              <label class="setting-label" data-i18n="settings.llmProvider">AI 提供商</label>
+              <select id="llm-provider" class="setting-select">
+                <option value="none" data-i18n="settings.noneOption">不使用（模板对话）</option>
+                <option value="gemini" data-i18n="settings.geminiOption">Google Gemini</option>
+                <option value="zhipu" data-i18n="settings.zhipuOption">智谱 AI</option>
+                <option value="deepseek" data-i18n="settings.deepseekOption">DeepSeek</option>
+                <option value="openai" data-i18n="settings.openaiOption">OpenAI</option>
+              </select>
+            </div>
+            
+            <div class="setting-item">
+              <label class="setting-label" data-i18n="settings.apiKey">API Key</label>
+              <div class="setting-input-wrap">
+                <input type="password" id="llm-api-key" class="setting-input" placeholder="输入 API Key" data-i18n-placeholder="settings.placeholderApiKey" />
+              </div>
+            </div>
+            
+            <div class="setting-item">
+              <label class="setting-label" data-i18n="settings.modelName">模型名称</label>
+              <div class="setting-input-wrap">
+                <input type="text" id="llm-model" class="setting-input" placeholder="如 gemini-2.0-flash" data-i18n-placeholder="settings.placeholderModel" />
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="setting-footer" style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px">
+          <span id="llm-status" class="status-text"></span>
+          <div style="display:flex;gap:8px">
+            <button id="btn-test-llm" class="btn-test" data-i18n="settings.testLLM">🧪 测试连接</button>
+            <button id="btn-save-llm" class="btn-save-settings" data-i18n="settings.saveLLM">💾 保存配置</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 存档/读档面板 -->
+    <div id="saveload-panel" class="panel hidden">
+      <div class="panel-header">
+        <h3 id="saveload-title" data-i18n="save.title">💾 存档管理</h3>
+        <button class="panel-close" id="close-saveload">✕</button>
+      </div>
+      <div class="panel-content saveload-content">
+        <div class="saveload-hint" data-i18n="save.hint">点击空档位保存 · 点击已有存档读取 · 长按删除</div>
+        <div id="saveload-slots"></div>
+      </div>
+    </div>
+
+    <!-- 历史回顾面板 -->
+    <div id="history-panel" class="panel hidden">
+      <div class="panel-header">
+        <h3 data-i18n="history.title">📜 历史回顾</h3>
+        <button class="panel-close" id="close-history">✕</button>
+      </div>
+      <div class="panel-content history-content">
+        <div id="history-list"></div>
+      </div>
+    </div>
+
+    <!-- 记忆相册面板 -->
+    <div id="album-panel" class="panel hidden">
+      <div class="panel-header">
+        <h3 data-i18n="album.title">💕 记忆相册</h3>
+        <button class="panel-close" id="close-album">✕</button>
+      </div>
+      <div class="panel-content">
+        <!-- 角色切换标签 -->
+        <div class="album-tabs">
+          <button class="album-tab" data-npc="zhou_nianan" data-i18n="npc.nianan">周念安</button>
+          <button class="album-tab" data-npc="lin_shiyu" data-i18n="npc.shiyu">林诗韵</button>
+          <button class="album-tab" data-npc="shen_zhaolu" data-i18n="npc.zhaolu">沈朝露</button>
+        </div>
+        <!-- 角色信息 -->
+        <div class="album-npc-info">
+          <span class="album-npc-name" id="album-npc-name">周念安</span>
+          <span class="album-npc-affinity" id="album-npc-affinity">♥ 25</span>
+          <span class="album-progress" id="album-progress">收集进度: 1/6</span>
+        </div>
+        <!-- 内容类型切换 -->
+        <div class="album-type-tabs">
+          <button class="album-type-tab" data-type="memories" data-i18n="album.memories">📖 回忆</button>
+          <button class="album-type-tab" data-type="reflections" data-i18n="album.reflections">💭 心声</button>
+        </div>
+        <!-- 记忆卡片列表 -->
+        <div class="album-memories" id="album-memories"></div>
+        <!-- 反思列表 -->
+        <div class="album-reflections hidden" id="album-reflections"></div>
+        <!-- 解锁提示 -->
+        <div class="album-hint" id="album-hint" data-i18n="album.defaultHint">💡 提升好感度可解锁更多记忆</div>
+      </div>
+    </div>
+
+    <!-- 路线锁定面板 -->
+    <div id="route-panel" class="panel hidden">
+      <div class="panel-header">
+        <h3 data-i18n="route.title">🔒 路线锁定</h3>
+        <button class="panel-close" id="close-route">✕</button>
+      </div>
+      <div class="panel-content route-content">
+        <div class="route-hint">
+          <p data-i18n="route.hint">💡 锁定路线后，游戏将专注于该角色的剧情发展。</p>
+          <p data-i18n="route.hintWarning">⚠️ 第21天（Day > 20）起才能锁定路线。</p>
+        </div>
+        <div class="route-current" id="route-current">
+          <span data-i18n="route.currentStatus">当前状态：</span><span class="route-status" id="route-current-status">多线并行</span>
+        </div>
+        <div class="route-options" id="route-options">
+          <!-- 动态生成 -->
+        </div>
+        <button class="route-unlock-btn" id="btn-unlock-route" data-i18n="route.unlockBtn">🔓 解除锁定（多线并行）</button>
+      </div>
+    </div>
+
+    <!-- 记忆详情面板 -->
+    <div id="memory-detail-panel" class="panel hidden">
+      <div class="panel-header">
+        <h3 id="memory-detail-title">📖 记忆标题</h3>
+        <button class="panel-close" id="close-memory-detail">✕</button>
+      </div>
+      <div class="panel-content memory-detail-content">
+        <!-- CG 图片区域 -->
+        <div class="memory-cg" id="memory-cg"></div>
+        <!-- 记忆正文 -->
+        <div class="memory-text" id="memory-text"></div>
+        <!-- 角色署名 -->
+        <div class="memory-signature" id="memory-signature">—— 周念安的回忆</div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

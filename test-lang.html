@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Language Switch Test</title>
+  <style>
+    body { margin: 0; padding: 20px; background: #1a1a2e; color: white; font-family: sans-serif; }
+    .lang-btn { padding: 8px 20px; margin: 5px; cursor: pointer; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); color: white; border-radius: 20px; }
+    .lang-btn.active { background: rgba(255,105,180,0.3); font-weight: bold; }
+    .lang-btn:hover { background: rgba(255,255,255,0.2); }
+  </style>
+</head>
+<body>
+  <h1>Language Switch Test</h1>
+  <div id="title-lang-switch">
+    <button class="lang-btn active" data-lang="zh-CN">中文</button>
+    <button class="lang-btn" data-lang="en-US">English</button>
+  </div>
+  <div id="output" style="margin-top: 20px; padding: 10px; background: rgba(0,0,0,0.3); border-radius: 5px;">
+    Click count: <span id="count">0</span>
+  </div>
+  <script>
+    let count = 0;
+    document.querySelectorAll('#title-lang-switch .lang-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        count++;
+        document.getElementById('count').textContent = count;
+        const lang = btn.dataset.lang;
+        console.log('Clicked:', lang);
+        document.querySelectorAll('.lang-btn').forEach(b => {
+          b.classList.toggle('active', b.dataset.lang === lang);
+        });
+      });
+    });
+    console.log('Buttons found:', document.querySelectorAll('#title-lang-switch .lang-btn').length);
+  </script>
+</body>
+</html>

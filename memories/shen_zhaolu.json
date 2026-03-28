@@ -1,0 +1,299 @@
+{
+  "npcId": "shen_zhaolu",
+  "profile": {
+    "name": { "zh": "沈朝露", "en": "Shen Zhaolu" },
+    "relationship": { "zh": "新闻部记者，正在调查他", "en": "School newspaper reporter, investigating him" },
+    "knownSince": { "zh": "初中（他不记得她）", "en": "Middle school (he doesn't remember her)" },
+    "currentStatus": { "zh": "怀疑他有秘密，正在收集证据", "en": "Suspects he's hiding a secret, gathering evidence" },
+    "howSheCallsHim": { "zh": "周承远同学", "en": "Classmate Zhou Chengyuan" }
+  },
+
+  "albumMemories": [
+    {
+      "id": "album_sz_001",
+      "title": { "zh": "商场里的恩人", "en": "The Savior at the Mall" },
+      "preview": { "zh": "那天，弟弟走丢了...", "en": "That day, my little brother went missing..." },
+      "fullText": { "zh": "初二那年，我带弟弟去商场。\n\n一转眼，他就不见了。\n\n我疯了一样到处找，喊到嗓子都哑了。\n\n就在我快要崩溃的时候，一个男生牵着弟弟走过来。\n\n「姐姐！」弟弟扑进我怀里，「是这个哥哥找到我的！」\n\n我抬头想道谢，但他已经转身走了。\n\n我只看到他的背影——高高瘦瘦的，穿着我们学校的校服。\n\n后来我才知道，他叫周承远。", "en": "In my second year of middle school, I took my little brother to the mall.\n\nI looked away for one second, and he was gone.\n\nI searched everywhere like a madwoman, screaming until my voice went hoarse.\n\nJust when I was about to break down, a boy walked over, holding my brother's hand.\n\n'Sis!' My brother threw himself into my arms. 'This big brother found me!'\n\nI looked up to thank him, but he had already turned and left.\n\nAll I saw was his back — tall and thin, wearing our school uniform.\n\nI found out later that his name was Zhou Chengyuan." },
+      "unlockCondition": { "type": "affinity", "value": 25 },
+      "category": "gratitude",
+      "emotionalTone": { "zh": "感激", "en": "gratitude" },
+      "cg": null,
+      "relatedEventIds": ["evt_sz_001", "evt_sz_002"]
+    },
+    {
+      "id": "album_sz_002",
+      "title": { "zh": "被否认的恩情", "en": "The Denied Kindness" },
+      "preview": { "zh": "他说，你认错人了...", "en": "He said, you've got the wrong person..." },
+      "fullText": { "zh": "找到他之后，我特意去道谢。\n\n「周承远同学，谢谢你那天帮我找到弟弟。」\n\n他看了我一眼，眼神很冷。\n\n「你认错人了。」\n\n然后他就走了。\n\n我愣在原地，不知道该说什么。\n\n明明就是他...为什么要否认？\n\n从那天起，我就对他产生了好奇。\n\n这个人，到底在隐藏什么？", "en": "After tracking him down, I went to thank him in person.\n\n'Zhou Chengyuan, thank you for finding my brother that day.'\n\nHe gave me one cold look.\n\n'You've got the wrong person.'\n\nThen he walked away.\n\nI stood there frozen, at a loss for words.\n\nIt was clearly him... so why deny it?\n\nFrom that day on, I became curious about him.\n\nWhat exactly is this person hiding?" },
+      "unlockCondition": { "type": "affinity", "value": 40 },
+      "category": "mystery",
+      "emotionalTone": { "zh": "困惑", "en": "perplexed" },
+      "cg": null,
+      "relatedEventIds": ["evt_sz_003"]
+    },
+    {
+      "id": "album_sz_003",
+      "title": { "zh": "记者的直觉", "en": "A Reporter's Instinct" },
+      "preview": { "zh": "他身上有故事...", "en": "There's a story behind him..." },
+      "fullText": { "zh": "加入新闻部后，我学会了观察人。\n\n周承远是我观察最久的人。\n\n他总是独来独往，很少和人说话。\n\n但偶尔，我会看到他望着窗外发呆，眼神里有一种说不出的...孤独？\n\n我的直觉告诉我，他身上有故事。\n\n也许是很重要的故事。\n\n作为记者，我想知道真相。\n\n作为被他帮助过的人...我也想了解他。", "en": "After joining the school newspaper, I learned how to observe people.\n\nZhou Chengyuan was the person I observed the longest.\n\nHe was always alone, rarely speaking to anyone.\n\nBut sometimes, I'd catch him staring out the window, lost in thought, with something indescribable in his eyes... loneliness?\n\nMy instinct told me there was a story behind him.\n\nPerhaps an important one.\n\nAs a reporter, I wanted to uncover the truth.\n\nAs someone he once helped... I also wanted to understand him." },
+      "unlockCondition": { "type": "affinity", "value": 55 },
+      "category": "curiosity",
+      "emotionalTone": { "zh": "好奇", "en": "curiosity" },
+      "cg": null,
+      "relatedEventIds": ["evt_sz_005", "evt_sz_007"]
+    },
+    {
+      "id": "album_sz_004",
+      "title": { "zh": "他变了", "en": "He's Changed" },
+      "preview": { "zh": "这不是同一个人...", "en": "This isn't the same person..." },
+      "fullText": { "zh": "三天前，我注意到一件奇怪的事。\n\n周承远...变了。\n\n以前的他冷漠、疏离，从不主动和人说话。\n\n但现在，他会对周念安笑，会主动打招呼，甚至...会脸红。\n\n这不对。\n\n我仔细观察了他的走路姿势、说话方式、眼神。\n\n都不一样了。\n\n以前的周承远，眼神是冷的。\n\n现在的他，眼神是...迷茫的。\n\n这不是同一个人。\n\n我越来越确信这一点。", "en": "Three days ago, I noticed something strange.\n\nZhou Chengyuan... had changed.\n\nBefore, he was cold and distant, never initiating conversation with anyone.\n\nBut now, he smiles at Zhou Nianan, greets people on his own, and even... blushes.\n\nSomething's off.\n\nI studied his posture, his speech patterns, his eyes.\n\nAll different.\n\nThe old Zhou Chengyuan had cold eyes.\n\nThis one's eyes are... lost.\n\nThis is not the same person.\n\nI'm more certain of it by the day." },
+      "unlockCondition": { "type": "affinity", "value": 70 },
+      "category": "investigation",
+      "emotionalTone": { "zh": "警觉", "en": "alert" },
+      "cg": null,
+      "relatedEventIds": ["evt_sz_008", "evt_sz_009", "evt_sz_010"]
+    },
+    {
+      "id": "album_sz_005",
+      "title": { "zh": "我的假设", "en": "My Hypothesis" },
+      "preview": { "zh": "如果他不是周承远...", "en": "What if he isn't Zhou Chengyuan..." },
+      "fullText": { "zh": "我有一个大胆的假设。\n\n如果...他不是真正的周承远呢？\n\n替身？双胞胎？还是其他什么？\n\n我查了很多资料，但没有找到周承远有兄弟的记录。\n\n但我的直觉告诉我，我的方向是对的。\n\n作为记者，我应该追查真相。\n\n但作为...被他帮助过的人，我有些犹豫。\n\n如果真相被揭开，会发生什么？\n\n他会受到伤害吗？\n\n我...想保护他吗？", "en": "I have a bold hypothesis.\n\nWhat if... he isn't the real Zhou Chengyuan?\n\nA body double? A twin? Something else entirely?\n\nI've dug through every record I could find, but there's no trace of Zhou Chengyuan having a brother.\n\nAnd yet my instinct tells me I'm on the right track.\n\nAs a reporter, I should chase the truth.\n\nBut as someone he once helped... I hesitate.\n\nIf the truth comes out, what will happen?\n\nWill he get hurt?\n\nDo I... want to protect him?" },
+      "unlockCondition": { "type": "affinity", "value": 80 },
+      "category": "conflict",
+      "emotionalTone": { "zh": "矛盾", "en": "conflicted" },
+      "cg": null,
+      "relatedEventIds": ["evt_sz_011"]
+    },
+    {
+      "id": "album_sz_006",
+      "title": { "zh": "真相与谎言", "en": "Truth and Lies" },
+      "preview": { "zh": "我欠他一个人情...", "en": "I owe him a debt..." },
+      "fullText": { "zh": "我一直相信，真相高于一切。\n\n这是我当记者的信条，也是我活着的意义。\n\n但现在，我动摇了。\n\n那天在商场，他救了我弟弟。\n\n那是我最重要的人。\n\n我欠他一个人情。一个很大的人情。\n\n如果他真的在隐瞒什么...我应该揭穿他吗？\n\n还是...应该帮他守住这个秘密？\n\n我不知道。\n\n但我知道一件事——\n\n不管他是谁，不管他隐藏了什么，他都是那个在商场里帮我找到弟弟的人。\n\n那个人，不是坏人。", "en": "I've always believed that truth comes before everything.\n\nThat's my creed as a reporter, and the meaning of my life.\n\nBut now, I'm wavering.\n\nThat day at the mall, he saved my little brother.\n\nThe most important person in my world.\n\nI owe him. I owe him more than I can repay.\n\nIf he really is hiding something... should I expose him?\n\nOr... should I help him keep his secret?\n\nI don't know.\n\nBut I know one thing —\n\nNo matter who he is, no matter what he's hiding, he's the person who brought my brother back to me at that mall.\n\nThat person is not a bad person." },
+      "unlockCondition": { "type": "affinity", "value": 90 },
+      "category": "secret",
+      "emotionalTone": { "zh": "纠结", "en": "torn" },
+      "cg": null,
+      "relatedEventIds": ["evt_sz_001"]
+    }
+  ],
+
+  "reflections": [
+    {
+      "id": "ref_sz_001",
+      "summary": { "zh": "周承远曾经帮过我一个大忙，救了我弟弟，但他可能已经忘了", "en": "Zhou Chengyuan once did me a huge favor — he saved my little brother — but he probably doesn't even remember" },
+      "confidence": 1.0,
+      "createdAt": "backstory",
+      "sourceEventIds": ["evt_sz_001", "evt_sz_002", "evt_sz_003"]
+    },
+    {
+      "id": "ref_sz_002",
+      "summary": { "zh": "作为记者，我的直觉告诉我他身上有故事，有秘密", "en": "As a reporter, my instinct tells me there's a story behind him — a secret" },
+      "confidence": 0.9,
+      "createdAt": "backstory",
+      "sourceEventIds": ["evt_sz_005", "evt_sz_007"]
+    },
+    {
+      "id": "ref_sz_003",
+      "summary": { "zh": "最近他的行为很反常，和以前判若两人，这不正常", "en": "His behavior has been very abnormal lately — like a completely different person from before — something's not right" },
+      "confidence": 0.95,
+      "createdAt": "backstory",
+      "sourceEventIds": ["evt_sz_008", "evt_sz_009", "evt_sz_010"]
+    },
+    {
+      "id": "ref_sz_004",
+      "summary": { "zh": "我欠他一个人情，但这不妨碍我追查真相，真相高于一切", "en": "I owe him a debt, but that won't stop me from chasing the truth — truth comes above all" },
+      "confidence": 0.9,
+      "createdAt": "backstory",
+      "sourceEventIds": ["evt_sz_001"]
+    },
+    {
+      "id": "ref_sz_005",
+      "summary": { "zh": "真相比什么都重要，这是我当记者的信条，也是我活着的意义", "en": "Truth matters more than anything — that's my creed as a reporter, and the meaning of my life" },
+      "confidence": 1.0,
+      "createdAt": "backstory",
+      "sourceEventIds": []
+    },
+    {
+      "id": "ref_sz_006",
+      "summary": { "zh": "他可能不是真正的周承远，这个假设越来越可信", "en": "He might not be the real Zhou Chengyuan — this hypothesis is becoming more and more convincing" },
+      "confidence": 0.7,
+      "createdAt": "backstory",
+      "sourceEventIds": ["evt_sz_008", "evt_sz_009", "evt_sz_010", "evt_sz_011"]
+    }
+  ],
+
+  "events": [
+    {
+      "id": "evt_sz_001",
+      "summary": { "zh": "初二那年弟弟在商场走失，我急得快疯了，是他帮我找到的，弟弟说是一个'很酷的哥哥'带他回来的", "en": "In second year of middle school, my brother got lost at the mall — I was going crazy with worry — he's the one who found him, my brother said a 'really cool big brother' brought him back" },
+      "importance": 1.0,
+      "day": -1100,
+      "location": { "zh": "商场", "en": "mall" },
+      "emotionalImpact": "感激、震惊",
+      "tags": ["debt", "brother", "important", "secret", "救命恩人"]
+    },
+    {
+      "id": "evt_sz_002",
+      "summary": { "zh": "他找到弟弟后什么都没说就走了，我追出去想道谢，但他已经消失在人群中", "en": "After finding my brother, he left without a word — I chased after him to say thanks, but he had already vanished into the crowd" },
+      "importance": 0.9,
+      "day": -1100,
+      "location": { "zh": "商场门口", "en": "mall entrance" },
+      "emotionalImpact": "遗憾、好奇",
+      "tags": ["debt", "mystery", "disappeared"]
+    },
+    {
+      "id": "evt_sz_003",
+      "summary": { "zh": "后来我在学校找到他想道谢，但他看着我说'你认错人了'，眼神很冷", "en": "Later I tracked him down at school to thank him, but he looked at me and said 'you've got the wrong person' — his eyes were so cold" },
+      "importance": 0.85,
+      "day": -1000,
+      "location": { "zh": "初中走廊", "en": "middle school hallway" },
+      "emotionalImpact": "困惑、受伤",
+      "tags": ["confusion", "mystery", "denial", "cold"]
+    },
+    {
+      "id": "evt_sz_004",
+      "summary": { "zh": "高中入学后我加入新闻部，开始系统地观察周围的人，训练自己的观察力", "en": "After entering high school I joined the school newspaper and began systematically observing people around me, training my eye for detail" },
+      "importance": 0.6,
+      "day": -350,
+      "location": { "zh": "新闻部", "en": "newsroom" },
+      "emotionalImpact": "兴奋、期待",
+      "tags": ["journalism", "observation", "training"]
+    },
+    {
+      "id": "evt_sz_005",
+      "summary": { "zh": "我注意到周承远总是独来独往，很少和人交流，像是在刻意保持距离", "en": "I noticed Zhou Chengyuan is always alone, rarely talks to anyone — as if deliberately keeping his distance" },
+      "importance": 0.6,
+      "day": -300,
+      "location": { "zh": "学校各处", "en": "around school" },
+      "emotionalImpact": "好奇",
+      "tags": ["observation", "target", "loner", "suspicious"]
+    },
+    {
+      "id": "evt_sz_006",
+      "summary": { "zh": "有人说他和周念安是青梅竹马，但他对她很冷淡，这和'青梅竹马'的设定不符", "en": "People say he and Zhou Nianan are childhood sweethearts, but he's so cold to her — that doesn't match the 'childhood sweetheart' narrative" },
+      "importance": 0.65,
+      "day": -250,
+      "location": { "zh": "教室", "en": "classroom" },
+      "emotionalImpact": "疑惑",
+      "tags": ["investigation", "nianan", "inconsistency"]
+    },
+    {
+      "id": "evt_sz_007",
+      "summary": { "zh": "我开始收集关于他的信息，建立了一个档案，包括他的作息、习惯、社交关系", "en": "I started collecting information about him and built a file — his schedule, habits, social connections" },
+      "importance": 0.7,
+      "day": -200,
+      "location": { "zh": "新闻部", "en": "newsroom" },
+      "emotionalImpact": "专注、兴奋",
+      "tags": ["investigation", "file", "profile", "stalking"]
+    },
+    {
+      "id": "evt_sz_008",
+      "summary": { "zh": "三天前，他突然变了一个人，对周念安变得很温柔，会主动和她说话，这太反常了", "en": "Three days ago, he suddenly became a different person — gentle toward Zhou Nianan, initiating conversations with her — this is way too abnormal" },
+      "importance": 0.95,
+      "day": -3,
+      "location": { "zh": "教室", "en": "classroom" },
+      "emotionalImpact": "震惊、警觉",
+      "tags": ["anomaly", "recent", "important", "nianan", "personality_change"]
+    },
+    {
+      "id": "evt_sz_009",
+      "summary": { "zh": "他的说话方式、走路姿势、甚至笑容都和以前不一样，以前他从不笑", "en": "His speech, his posture, even his smile are all different from before — he never used to smile" },
+      "importance": 0.9,
+      "day": -2,
+      "location": { "zh": "走廊", "en": "hallway" },
+      "emotionalImpact": "确信、兴奋",
+      "tags": ["anomaly", "evidence", "recent", "body_language", "smile"]
+    },
+    {
+      "id": "evt_sz_010",
+      "summary": { "zh": "我偷偷拍了他的照片，和之前的对比，眼神完全不同，以前是冷漠，现在是...迷茫？", "en": "I secretly took photos of him and compared them with older ones — his eyes are completely different, before they were cold, now they're... lost?" },
+      "importance": 0.85,
+      "day": -1,
+      "location": { "zh": "教室", "en": "classroom" },
+      "emotionalImpact": "确信",
+      "tags": ["evidence", "photo", "recent", "eyes", "comparison"]
+    },
+    {
+      "id": "evt_sz_011",
+      "summary": { "zh": "我的假设：他可能不是真正的周承远，可能是替身、双胞胎、或者其他什么", "en": "My hypothesis: he might not be the real Zhou Chengyuan — possibly a body double, a twin, or something else entirely" },
+      "importance": 1.0,
+      "day": 0,
+      "location": { "zh": "新闻部", "en": "newsroom" },
+      "emotionalImpact": "兴奋、期待",
+      "tags": ["hypothesis", "important", "current", "substitute", "twin"]
+    },
+    {
+      "id": "evt_sz_012",
+      "summary": { "zh": "我决定接近他，试探他，看看能不能找到更多证据", "en": "I've decided to get close to him, test him, and see if I can find more evidence" },
+      "importance": 0.8,
+      "day": 0,
+      "location": { "zh": "新闻部", "en": "newsroom" },
+      "emotionalImpact": "决心",
+      "tags": ["plan", "current", "approach", "test"]
+    }
+  ],
+
+  "dialoguePatterns": {
+    "称呼": "周承远同学（正式但带着审视，有时会故意省略'同学'来试探）",
+    "语气": "看似随意实则精心设计，每句话都有目的",
+    "口癖": ["真巧啊", "是吗？", "有意思", "我只是好奇"],
+    "表达方式": "喜欢用反问句，说话时会观察对方反应，擅长引导话题",
+    "敏感话题": ["初中的事", "弟弟", "为什么变了", "真实身份", "周承远以前的事"],
+    "开心时": "嘴角会勾起一个意味深长的笑，像是抓到了什么把柄",
+    "难过时": "会变得沉默，但眼神依然锐利，不会让人看出破绽",
+    "生气时": "反而会笑，但笑容不达眼底，说话会变得更加尖锐",
+    "发现线索时": "眼睛会亮起来，会不自觉地靠近对方"
+  },
+
+  "playerBehaviorPreferences": {
+    "喜欢的行为": [
+      "表现出和'以前的周承远'不一样的地方（证明她的假设）",
+      "对她坦诚、不装模作样",
+      "展现真实的自己，而不是模仿哥哥",
+      "愿意和她聊天、回答她的问题",
+      "表现出善良、正直的一面",
+      "承认自己的不完美或困惑"
+    ],
+    "讨厌的行为": [
+      "明显在撒谎或隐瞒（她能看出来）",
+      "装作很了解'以前的事'（会露馅）",
+      "对她的问题闪烁其词",
+      "表现得太像'完美的周承远'（太假了）",
+      "对她冷漠、拒绝交流"
+    ],
+    "情感触发": {
+      "好感度上升": "当他表现出真实的自己、和'以前'不一样时；当他对她坦诚时",
+      "好感度下降": "当他明显在撒谎、或者装模作样时",
+      "特别开心": "当她发现新的'证据'、或者他不小心说漏嘴时",
+      "特别难过": "当她意识到自己可能在伤害一个好人时"
+    },
+    "调查相关": {
+      "会加分的回答": "承认自己最近有些变化、说不清楚以前的事、表现出迷茫",
+      "会扣分的回答": "假装很了解过去、说谎、表现得太完美"
+    }
+  },
+
+  "investigationNotes": {
+    "target": "周承远",
+    "status": "进行中",
+    "hypothesis": "目标可能不是本人，疑似替身或双胞胎",
+    "evidence": [
+      "性格突变：从冷漠变得温柔",
+      "行为模式改变：开始主动社交",
+      "肢体语言不同：走路姿势、笑容",
+      "眼神变化：从冷漠变成迷茫"
+    ],
+    "nextSteps": [
+      "接近目标，进行对话试探",
+      "询问关于过去的细节，看是否能回答",
+      "观察他和周念安的互动",
+      "调查周承远是否有双胞胎兄弟"
+    ]
+  },
+
+  "currentDialogueWindow": {
+    "id": "win_current",
+    "dialogues": [],
+    "createdAt": null
+  }
+}

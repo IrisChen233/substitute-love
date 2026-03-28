@@ -1,0 +1,49 @@
+{
+  "id": "shen_zhaolu",
+  "profile": {
+    "name": { "zh": "沈朝露", "en": "Shen Zhaolu" },
+    "age": 17,
+    "title": { "zh": "知道秘密的局外人", "en": "The Outsider Who Knows the Secret" },
+    "identity": { "zh": "新闻部副部长，校刊主编", "en": "Vice President of the Press Club, School Paper Editor" },
+    "description": { "zh": "总是出现在意想不到的地方，拿着相机或笔记本；眼神锐利如鹰。敏锐、执着，有心理创伤。", "en": "Always appearing in unexpected places, camera or notebook in hand; eyes sharp as a hawk. Perceptive, persistent, carrying psychological scars." }
+  },
+  "personality": {
+    "type": "haraguro",
+    "core": { "zh": "敏锐、执着、疏离、伤痕", "en": "Perceptive, persistent, distant, scarred" },
+    "ghost": { "zh": "曾经被最信任的人欺骗，从此相信所有秘密都是罪", "en": "Once betrayed by the person she trusted most, now believes all secrets are sins" },
+    "want": { "zh": "揭穿主角的冒充行为，揭露真相是她的使命", "en": "Expose the protagonist's impersonation; revealing the truth is her mission" },
+    "need": { "zh": "学会信任和原谅，理解善意的谎言的存在", "en": "Learn to trust and forgive, understand that well-meaning lies exist" },
+    "the_lie": { "zh": "所有秘密都是背叛，所有谎言都应该被揭穿", "en": "All secrets are betrayals, all lies must be exposed" },
+    "speech_patterns": {
+      "normal": ["...有意思", "让我记一下", "你觉得呢？"],
+      "investigating": ["你确定？", "周承远以前可不是这样", "你在隐瞒什么？"],
+      "softened": ["...算了，不问了", "也许有些事...不需要答案", "你真的很奇怪"],
+      "vulnerable": ["为什么...每个人都要骗我", "你跟他们不一样吗"]
+    }
+  },
+  "relationship": {
+    "withBrother": { "zh": "曾被拒绝采访，对周承远有敌意", "en": "Once refused an interview, hostile toward Zhou Chengyuan" },
+    "routeTheme": { "zh": "真相与善意的辩证", "en": "The dialectic of truth and kindness" },
+    "initialAffinity": 5,
+    "dangerTopics": ["之前的采访", "学校新闻", "任何记忆细节"],
+    "specialMechanic": "暴露风险放大器",
+    "socialNetwork": {
+      "zhou_nianan": "周念安，承远的青梅竹马。从小一起长大，明显喜欢承远但一直没表白。温柔到有些软弱的女生。如果承远真的是假的，她会是最受伤的人。",
+      "lin_shiyu": "林诗韵，年级第二名，学生会学术部长。和承远是公开的学业竞争对手。高傲好强，但我觉得她对承远的感情不只是竞争那么简单。"
+    }
+  },
+  "visual": {
+    "hairColor": "dark purple-black",
+    "hairStyle": "short bob cut, sharp lines",
+    "eyeColor": "deep grey, piercing",
+    "outfit": "school uniform, camera around neck, notebook in hand",
+    "features": "sharp eyes, camera, always taking notes"
+  },
+  "schedule": {
+    "weekday_morning": { "location": "newsroom", "probability": 0.5 },
+    "weekday_afternoon": { "location": "newsroom", "probability": 0.8 },
+    "weekday_evening": { "location": "cafe", "probability": 0.3 },
+    "weekend_afternoon": { "location": "cafe", "probability": 0.4 }
+  },
+  "expressions": ["neutral", "happy", "angry", "sad", "surprised", "shy", "thinking", "smirk", "fake_smile", "scheming"]
+}

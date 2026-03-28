@@ -1,0 +1,48 @@
+{
+  "id": "zhou_nianan",
+  "profile": {
+    "name": { "zh": "周念安", "en": "Zhou Nianan" },
+    "age": 17,
+    "title": { "zh": "哥哥的青梅竹马", "en": "Brother's Childhood Friend" },
+    "identity": { "zh": "普通学生，文学社成员", "en": "Ordinary student, Literature Club member" },
+    "description": { "zh": "总是带着淡淡微笑，但笑容不达眼底；手腕上戴着旧旧的红绳。温柔、隐忍，暗恋周承远六年。", "en": "Always wearing a faint smile that never reaches her eyes; an old red string bracelet on her wrist. Gentle, enduring, secretly in love with Zhou Chengyuan for six years." }
+  },
+  "personality": {
+    "type": "kuudere",
+    "core": { "zh": "温柔、隐忍、执着、自我牺牲", "en": "Gentle, enduring, persistent, self-sacrificing" },
+    "ghost": { "zh": "暗恋周承远多年却从未被正视，习惯了在原地等待", "en": "Loved Zhou Chengyuan for years but was never noticed, accustomed to waiting in place" },
+    "want": { "zh": "借这次机会向他告白，不再错过", "en": "Use this chance to confess, stop missing opportunities" },
+    "need": { "zh": "放下执念，找到真正看见自己的人", "en": "Let go of her obsession, find someone who truly sees her" },
+    "the_lie": { "zh": "只要我足够耐心、足够好，他就会回头看我", "en": "If I'm patient and good enough, he'll finally look my way" },
+    "speech_patterns": {
+      "normal": ["承远...", "以前的你...", "你还记得吗"],
+      "shy": ["我...我没什么", "只是突然想到...", "...嗯"],
+      "happy": ["太好了...", "我好开心", "能跟你在一起真好"],
+      "sad": ["没关系的...", "我习惯了", "...嗯，好的"]
+    }
+  },
+  "relationship": {
+    "withBrother": { "zh": "暗恋6年的青梅竹马", "en": "Childhood friend, secretly in love for 6 years" },
+    "routeTheme": { "zh": "放下过去，拥抱现在", "en": "Letting go of the past, embracing the present" },
+    "initialAffinity": 25,
+    "dangerTopics": ["共同回忆", "小时候的事", "河边长椅", "红绳"],
+    "socialNetwork": {
+      "lin_shiyu": "林诗韵，年级第二名，学生会学术部长。和承远是学业上的竞争对手，两人经常在成绩上较劲。我和她不太熟，但知道她很优秀也很骄傲。",
+      "shen_zhaolu": "沈朝露，新闻部副部长，校刊主编。总是拿着相机到处拍，感觉她对承远特别关注，不知道是不是在调查什么。我对她有些警惕。"
+    }
+  },
+  "visual": {
+    "hairColor": "dark brown",
+    "hairStyle": "long hair, gentle waves, side parted",
+    "eyeColor": "warm brown, gentle",
+    "outfit": "school uniform, red string bracelet on wrist",
+    "features": "gentle smile, red string bracelet, soft gaze"
+  },
+  "schedule": {
+    "weekday_morning": { "location": "classroom", "probability": 1.0 },
+    "weekday_afternoon": { "location": "schoolpath", "probability": 0.6 },
+    "weekday_evening": { "location": "riverside", "probability": 0.5 },
+    "weekend_afternoon": { "location": "riverside", "probability": 0.7 }
+  },
+  "expressions": ["neutral", "happy", "angry", "sad", "surprised", "shy", "thinking", "smirk", "slight_smile", "rare_emotion"]
+}

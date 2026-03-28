@@ -1,0 +1,15 @@
+{
+  "created_at": "2026-02-01T00:00:00+08:00",
+  "description": "《替身恋人》- 30天恋爱模拟Galgame，你能在冒充双胞胎哥哥的30天里，找到真正的自己吗？",
+  "dimension": "2d",
+  "framework": "vanilla",
+  "name": "substitute_love",
+  "play_count": 10,
+  "standalone": true,
+  "tags": [
+    "恋爱",
+    "视觉小说",
+    "剧情",
+    "校园"
+  ]
+}
